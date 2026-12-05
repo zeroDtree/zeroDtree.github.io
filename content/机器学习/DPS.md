@@ -7,7 +7,7 @@ date: 2026-10-29
 
 ## 前置
 
-- [[机器学习/posterior_mean|posterior mean]]
+- [[条件扩散]]
 
 ## 1. 设定
 

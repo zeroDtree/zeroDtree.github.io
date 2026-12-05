@@ -9,8 +9,10 @@ graph TD
 1["杂/随机过程/流匹配/流匹配基础"] --> 5["杂/随机过程/流匹配/扩散与流匹配"]
 classDef leaf fill:#fde68a,stroke:#b45309
 class 0,2,3,5 leaf
+classDef externalRoot fill:#fecaca,stroke:#b91c1c
+class 6 externalRoot
 classDef foundationRoot fill:#bbf7d0,stroke:#15803d
-class 4,6 foundationRoot
+class 4 foundationRoot
 click 0 "/杂/随机过程/流匹配/损失指导流匹配" "杂/随机过程/流匹配/损失指导流匹配"
 click 1 "/杂/随机过程/流匹配/流匹配基础" "杂/随机过程/流匹配/流匹配基础"
 click 2 "/杂/随机过程/流匹配/理论补充" "杂/随机过程/流匹配/理论补充"

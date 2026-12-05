@@ -5,6 +5,10 @@ tags:
   - 扩散模型
 ---
 
+## 前置
+
+- [[线性高斯扩散]]
+
 ## 1. Tweedie 公式
 
 设 $p(\mathbf{y}\mid\boldsymbol{\eta})$ 属于指数族分布
