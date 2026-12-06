@@ -8,13 +8,14 @@ tags:
 
 - **编辑器**
   - **VS Code**：通用、插件多
-  - **Cursor**：AI 辅助编辑
+  - **Grok build**：AI 辅助编辑
   - **Zed**：轻量高性能编辑器
 - **AI 编程与助手**
   - **Claude Code**：命令行 AI 编程助手
   - **Codex / ChatGPT**：代码生成与对话助手
   - **DeepSeek Harness**：DeepSeek 编程与 Agent 框架
   - **CC Switch**：Claude Code / Codex 配置与模型切换工具
+  - **magpie**：聚合 Claude / ChatGPT / GLM 等订阅额度，Claude Code、Codex 等任意 Agent 共用，用尽自动切换
 - **终端**
   - **iTerm2**（macOS）
 - **Shell**
