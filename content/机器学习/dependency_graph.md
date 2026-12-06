@@ -20,30 +20,31 @@ graph TD
 24["机器学习/时间反演与概率流"] --> 12["机器学习/score-based-diffusion"]
 25["机器学习/线性高斯扩散"] --> 13["机器学习/posterior_mean"]
 27["机器学习/强化学习"] --> 26["机器学习/PPO"]
-12["机器学习/score-based-diffusion"] --> 28["机器学习/dsm"]
+29["机器学习/flow-matching"] --> 28["机器学习/lgfm"]
+11["机器学习/条件扩散"] --> 28["机器学习/lgfm"]
+12["机器学习/score-based-diffusion"] --> 30["机器学习/dsm"]
 11["机器学习/条件扩散"] --> 6["机器学习/diffusion-inpainting(1)"]
 1["机器学习/机器学习的分类"] --> 23["机器学习/大模型轻量化"]
-12["机器学习/score-based-diffusion"] --> 29["机器学习/edm"]
-25["机器学习/线性高斯扩散"] --> 29["机器学习/edm"]
-9["机器学习/neural-ode"] --> 30["机器学习/flow-matching"]
+9["机器学习/neural-ode"] --> 29["机器学习/flow-matching"]
+31["机器学习/chebyshev-inequality"] --> 29["机器学习/flow-matching"]
 1["机器学习/机器学习的分类"] --> 27["机器学习/强化学习"]
-31["机器学习/拉格朗日乘子法"] --> 15["机器学习/广义特征值"]
-32["机器学习/矩阵微分演算"] --> 15["机器学习/广义特征值"]
-33["机器学习/矩阵分解/Cholesky分解"] --> 15["机器学习/广义特征值"]
-34["机器学习/概率演化方程"] --> 24["机器学习/时间反演与概率流"]
+32["机器学习/拉格朗日乘子法"] --> 15["机器学习/广义特征值"]
+33["机器学习/矩阵微分演算"] --> 15["机器学习/广义特征值"]
+34["机器学习/矩阵分解/Cholesky分解"] --> 15["机器学习/广义特征值"]
+35["机器学习/概率演化方程"] --> 24["机器学习/时间反演与概率流"]
 0["机器学习/generative-model-introduction"] --> 10["机器学习/normalizing-flow"]
 14["机器学习/广义Rayleigh商"] --> 19["机器学习/SFA"]
-35["数学/数学分析/平方可积"] --> 19["机器学习/SFA"]
-23["机器学习/大模型轻量化"] --> 36["机器学习/quantization"]
-30["机器学习/flow-matching"] --> 37["机器学习/diffusion-FM"]
-12["机器学习/score-based-diffusion"] --> 37["机器学习/diffusion-FM"]
-13["机器学习/posterior_mean"] --> 37["机器学习/diffusion-FM"]
+36["数学/数学分析/平方可积"] --> 19["机器学习/SFA"]
+23["机器学习/大模型轻量化"] --> 37["机器学习/quantization"]
+29["机器学习/flow-matching"] --> 38["机器学习/diffusion-FM"]
+12["机器学习/score-based-diffusion"] --> 38["机器学习/diffusion-FM"]
+13["机器学习/posterior_mean"] --> 38["机器学习/diffusion-FM"]
 classDef leaf fill:#fde68a,stroke:#b45309
-class 2,5,7,16,17,18,20,22,26,28,29,36,37 leaf
+class 2,5,7,16,17,18,20,22,26,28,30,37,38 leaf
 classDef root fill:#bfdbfe,stroke:#1d4ed8
-class 1,4,21,25,31,32,33,34 root
+class 1,4,21,25,31,32,33,34,35 root
 classDef foundationRoot fill:#bbf7d0,stroke:#15803d
-class 8,35 foundationRoot
+class 8,36 foundationRoot
 click 0 "/机器学习/generative-model-introduction" "机器学习/generative-model-introduction"
 click 1 "/机器学习/机器学习的分类" "机器学习/机器学习的分类"
 click 2 "/机器学习/vq-vae" "机器学习/VQ-VAE"
@@ -72,14 +73,15 @@ click 24 "/机器学习/时间反演与概率流" "机器学习/时间反演与�
 click 25 "/机器学习/线性高斯扩散" "机器学习/线性高斯扩散"
 click 26 "/机器学习/ppo" "机器学习/PPO"
 click 27 "/机器学习/强化学习" "机器学习/强化学习"
-click 28 "/机器学习/dsm" "机器学习/dsm"
-click 29 "/机器学习/edm" "机器学习/edm"
-click 30 "/机器学习/flow-matching" "机器学习/flow-matching"
-click 31 "/机器学习/拉格朗日乘子法" "机器学习/拉格朗日乘子法"
-click 32 "/机器学习/矩阵微分演算" "机器学习/矩阵微分演算"
-click 33 "/机器学习/矩阵分解/cholesky分解" "机器学习/矩阵分解/Cholesky分解"
-click 34 "/机器学习/概率演化方程" "机器学习/概率演化方程"
-click 35 "/数学/数学分析/平方可积" "数学/数学分析/平方可积"
-click 36 "/机器学习/quantization" "机器学习/quantization"
-click 37 "/机器学习/diffusion-fm" "机器学习/diffusion-FM"
+click 28 "/机器学习/lgfm" "机器学习/lgfm"
+click 29 "/机器学习/flow-matching" "机器学习/flow-matching"
+click 30 "/机器学习/dsm" "机器学习/dsm"
+click 31 "/机器学习/chebyshev-inequality" "机器学习/chebyshev-inequality"
+click 32 "/机器学习/拉格朗日乘子法" "机器学习/拉格朗日乘子法"
+click 33 "/机器学习/矩阵微分演算" "机器学习/矩阵微分演算"
+click 34 "/机器学习/矩阵分解/cholesky分解" "机器学习/矩阵分解/Cholesky分解"
+click 35 "/机器学习/概率演化方程" "机器学习/概率演化方程"
+click 36 "/数学/数学分析/平方可积" "数学/数学分析/平方可积"
+click 37 "/机器学习/quantization" "机器学习/quantization"
+click 38 "/机器学习/diffusion-fm" "机器学习/diffusion-FM"
 ```

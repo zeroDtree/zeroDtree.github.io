@@ -1,4 +1,5 @@
 import re
+import sys
 from pathlib import Path
 from typing import Optional
 
@@ -303,6 +304,64 @@ class DAGMermiad:
                 f.write(content)
             print(f"[已修改] {original_path}")
 
+    def detect_cycles(self, dependencies_dict: dict[str, list[tuple[str, str]]]) -> None:
+        """Tarjan SCC 环检测：依赖图必须是有向无环图。
+        发现多节点强连通分量或自环时打印成员并以退出码 1 终止。"""
+        index_counter = [0]
+        stack: list[str] = []
+        index: dict[str, int] = {}
+        lowlink: dict[str, int] = {}
+        on_stack: dict[str, bool] = {}
+        sccs: list[list[str]] = []
+        graph = {node: [ref for ref, _ in deps] for node, deps in dependencies_dict.items()}
+
+        def strongconnect(v: str) -> None:
+            index[v] = lowlink[v] = index_counter[0]
+            index_counter[0] += 1
+            stack.append(v)
+            on_stack[v] = True
+            for w in graph.get(v, []):
+                if w not in index:
+                    strongconnect(w)
+                    lowlink[v] = min(lowlink[v], lowlink[w])
+                elif on_stack.get(w):
+                    lowlink[v] = min(lowlink[v], index[w])
+            if lowlink[v] == index[v]:
+                comp = []
+                while True:
+                    w = stack.pop()
+                    on_stack[w] = False
+                    comp.append(w)
+                    if w == v:
+                        break
+                sccs.append(comp)
+
+        for v in sorted(graph):
+            if v not in index:
+                strongconnect(v)
+
+        cycles = [comp for comp in sccs if len(comp) > 1]
+        cycles += [[v] for v, deps in graph.items() if v in deps]
+        if cycles:
+            for comp in cycles:
+                print(f"[依赖环] {' <-> '.join(comp)}")
+            print(f"共发现 {len(cycles)} 个环：依赖图必须无环，终止。")
+            sys.exit(1)
+
+    def audit_references(
+        self, unified_dependencies_dict: dict[str, list[tuple[str, str]]], all_notes: set[str]
+    ) -> None:
+        """引用审计（仅报告，不阻断）：
+        - 未解析引用：resolve 后仍不是真实笔记路径的引用（幽灵节点）；
+        - 跨目录引用：杂目录之外的笔记引用杂/ 之下的笔记。"""
+
+        for filepath, dep_list in sorted(unified_dependencies_dict.items()):
+            for ref, _link_type in dep_list:
+                if ref not in all_notes:
+                    print(f"[未解析引用] {filepath} -> {ref}")
+                if ref.startswith("杂/") and not filepath.startswith("杂/"):
+                    print(f"[跨目录引用] {filepath} -> {ref}")
+
     def generate_subdirectory_dependency_graph(
         self, all_unified_reduced: dict[str, list[tuple[str, str]]], subdir_path: str
     ) -> dict[str, list[tuple[str, str]]]:
@@ -394,6 +453,8 @@ def main():
     unified_dependencies_dict, raw_ref_map = dag_mermiad.unify_format(dependencies_dict, all_notes)
     reduced_dependencies_dict, redundant_list = dag_mermiad.transitive_reduction(unified_dependencies_dict)
     dag_mermiad.remove_redundant_from_files(redundant_list, raw_ref_map)
+    dag_mermiad.detect_cycles(reduced_dependencies_dict)
+    dag_mermiad.audit_references(reduced_dependencies_dict, all_notes)
 
     # 生成总的依赖图
     print("Generating main dependency graph...")

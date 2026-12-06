@@ -197,3 +197,47 @@ $$
 > > 期望取在 $\mathbf{x}_0\sim p_0$、$\mathbf{x}\sim p_{0t}(\cdot\mid\mathbf{x}_0)$。第二项不含 $\theta$。交叉项与式 (3) 的交叉项相同，含 $\theta$ 的 $\frac12\|s_\theta\|_2^2$ 也相同。因此 $\nabla_\theta L_{\mathrm{SM}}=\nabla_\theta L_{\mathrm{DSM}}$。
 
 梯度下降优化式 (1) 等价于优化式 (2)，因为两者的梯度仅相差一个与 $\theta$ 无关的常数。
+
+## ε 模型与分数模型的等价
+
+Assume forward diffusion process can be written as $\mathbf{x}_t = a_t \mathbf{x}_0 + b_t \boldsymbol{\epsilon}, \boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$, then
+
+$$
+\mathbf{x}_t \sim \mathcal{N}\left(a_t \mathbf{x}_0, b_t^2 \mathbf{I}\right)
+$$
+
+minimize
+
+$$
+\mathbb{E}_{t, \mathbf{x}_0, \mathbf{x}_t \sim p_{0t}\left(\mathbf{x}_t \mid \mathbf{x}_0\right)}
+\left\|
+s_\theta(\mathbf{x}_t, t) - \nabla_{\mathbf{x}_t} \ln p_{0t}\left(\mathbf{x}_t \mid \mathbf{x}_0\right)
+\right\|_2^2
+$$
+
+- Equivalence of Epsilon Model and Score Model
+
+$$
+\begin{aligned}
+\text{score}
+&= \nabla_{\mathbf{x}_t} \ln p_{0t}\left(\mathbf{x}_t \mid \mathbf{x}_0\right) \\
+&= -\frac{1}{b_t^2}\left(\mathbf{x}_t - a_t \mathbf{x}_0\right) \\
+&= -\boldsymbol{\epsilon} / b_t
+\end{aligned}
+$$
+
+- Unconditional Score Matching
+
+$$
+\operatorname{argmin} \left\| -\frac{1}{b_t} \epsilon_\theta(\mathbf{x}_t, t) - \left(-\frac{1}{b_t}\right) \boldsymbol{\epsilon} \right\|_2^2
+\Longleftrightarrow
+\operatorname{argmin} \left\| \epsilon_\theta(\mathbf{x}_t, t) - \boldsymbol{\epsilon} \right\|_2^2
+$$
+
+- Conditional (Loss Guidance) Score Matching
+
+$$
+\operatorname{argmin} \left\| -\frac{1}{b_t} \epsilon_\theta(\mathbf{x}_t, t) - \left(-\frac{1}{b_t}\right) \boldsymbol{\epsilon} - \nabla_{\mathbf{x}_t}\left(-l(\mathbf{x}_t, \mathbf{x}_0)\right) \right\|_2^2
+\Longleftrightarrow
+\operatorname{argmin} \left\| \epsilon_\theta(\mathbf{x}_t, t) - \boldsymbol{\epsilon} - \nabla_{\mathbf{x}_t} b_t l(\mathbf{x}_t, \mathbf{x}_0) \right\|_2^2
+$$

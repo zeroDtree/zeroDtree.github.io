@@ -10,6 +10,7 @@ date: 2026-11-25
 ## 前置
 
 - [[neural-ode]]
+- [[chebyshev-inequality]]
 
 # Flow Matching
 
@@ -689,3 +690,5 @@ $$
 > > 固定上述 $c$。$M=0$ 时结论显然；否则取 $\sigma^2<\varepsilon c^2/(4Md)$，便有 $I_2(\sigma,c)<\varepsilon/2$。总误差小于 $\varepsilon$。
 > >
 > > 这里得到的是逐点收敛。关于 $\mathbf{x}$ 的一致收敛另需 $q$ 一致连续。
+
+

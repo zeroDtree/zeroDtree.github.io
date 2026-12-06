@@ -7,11 +7,6 @@ tags:
 date: 2026-12-05
 ---
 
-## 1. 前置
-
-- [[score-based-diffusion]]
-- [[线性高斯扩散]]
-
 # EDM
 
 EDM [@karras2022elucidating] 将扩散模型拆成相互解耦的几个设计模块：先用尺度 $s(t)$ 与噪声级 $\sigma(t)$ 统一改写概率流 ODE，再把未知 score 换成去噪器 $D_\theta$ 得到简洁的采样方程；接着通过预条件、数据尺度 $\sigma_{\mathrm{data}}$ 与训练噪声分布把去噪器训稳，最后用离散时间步积分采样 ODE。
