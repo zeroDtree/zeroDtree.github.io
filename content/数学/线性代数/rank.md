@@ -6,7 +6,7 @@ tags:
 
 ## Prerequisites
 
-- [[线性代数/matrix]]
+- [[线性代数/matrix(代理)]]
 
 ## 初等变换与初等矩阵
 
