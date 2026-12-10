@@ -9,6 +9,7 @@ date: 2026-11-06
 ## 前置
 
 - [[机器学习/VAE|变分自编码器]]
+- [[机器学习/高斯分布]]
 
 标准 [[机器学习/VAE|VAE]] 仅使用单层潜变量 $\mathbf{z}$，难以捕捉多级抽象特征。分层变分自编码器（HVAE）引入多层潜变量 $\mathbf{z}_1, \mathbf{z}_2, \ldots, \mathbf{z}_L$，但需要联合学习多层推断分布和生成分布，优化往往比单层模型更复杂，且容易退化为主要依赖低层潜变量重构、未能充分利用高层潜变量。
 
@@ -155,74 +156,10 @@ p(\mathbf{x}_{i-1} \mid \mathbf{x}_i, \mathbf{x}_0)
 \tag{6}
 $$
 
-为求得 (6) 的闭式解，先给出多元高斯密度二次型系数的对应关系。
-
-### 引理：二次型与高斯分布的统计特征
-
-> [!abstract] 引理（二次型与高斯分布的统计特征）
-> 若 $D$ 维随机变量 $\mathbf{x}$ 的概率密度指数项可写为关于 $\mathbf{x}$ 的标准二次型
->
-> $$
-> p(\mathbf{x}) \propto \exp\!\left(-\frac{1}{2}\!\left[\mathbf{x}^\top\mathbf{A}\mathbf{x} - 2\mathbf{b}^\top\mathbf{x} + c\right]\right),
-> \tag{7}
-> $$
->
-> 其中 $\mathbf{A}$ 为对称正定矩阵，$c$ 为与 $\mathbf{x}$ 无关的常数，则 $\mathbf{x} \sim \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}, \boldsymbol{\Sigma})$，且其协方差矩阵与均值满足
->
-> $$
-> \boldsymbol{\Sigma} = \mathbf{A}^{-1},
-> \qquad
-> \boldsymbol{\mu} = \mathbf{A}^{-1}\mathbf{b}.
-> \tag{8}
-> $$
->
-> > [!note]- 证明
-> > $D$ 维多元高斯分布 $\mathcal{N}(\mathbf{x}; \boldsymbol{\mu}, \boldsymbol{\Sigma})$ 的概率密度满足
-> >
-> > $$
-> > p(\mathbf{x}) \propto \exp\!\left(-\frac{1}{2}(\mathbf{x} - \boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x} - \boldsymbol{\mu})\right).
-> > $$
-> >
-> > 将指数中的二次型展开：
-> >
-> > $$
-> > \begin{aligned}
-> > -\frac{1}{2}(\mathbf{x} - \boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x} - \boldsymbol{\mu})
-> > &= -\frac{1}{2}\!\left[
-> > \mathbf{x}^\top\boldsymbol{\Sigma}^{-1}\mathbf{x}
-> > - \mathbf{x}^\top\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu}
-> > - \boldsymbol{\mu}^\top\boldsymbol{\Sigma}^{-1}\mathbf{x}
-> > + \boldsymbol{\mu}^\top\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu}
-> > \right].
-> > \end{aligned}
-> > $$
-> >
-> > 由于精度矩阵 $\boldsymbol{\Sigma}^{-1}$ 对称，中间两项互为转置且均为标量，故彼此相等：
-> >
-> > $$
-> > \mathbf{x}^\top\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu} = \boldsymbol{\mu}^\top\boldsymbol{\Sigma}^{-1}\mathbf{x} = (\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu})^\top\mathbf{x}.
-> > $$
-> >
-> > 整理可得
-> >
-> > $$
-> > -\frac{1}{2}(\mathbf{x} - \boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x} - \boldsymbol{\mu})
-> > = -\frac{1}{2}\!\left[
-> > \mathbf{x}^\top\boldsymbol{\Sigma}^{-1}\mathbf{x}
-> > - 2(\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu})^\top\mathbf{x}
-> > + \boldsymbol{\mu}^\top\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu}
-> > \right].
-> > $$
-> >
-> > 与标准形式 $-\frac{1}{2}\!\left[\mathbf{x}^\top\mathbf{A}\mathbf{x} - 2\mathbf{b}^\top\mathbf{x} + c\right]$ 逐项比对系数：
-> >
-> > - **二次项：** $\mathbf{A} = \boldsymbol{\Sigma}^{-1} \implies \boldsymbol{\Sigma} = \mathbf{A}^{-1}$；
-> > - **一次项：** $\mathbf{b} = \boldsymbol{\Sigma}^{-1}\boldsymbol{\mu} \implies \boldsymbol{\mu} = \boldsymbol{\Sigma}\mathbf{b} = \mathbf{A}^{-1}\mathbf{b}$。$\square$
-
 ### 条件逆向核的闭式解
 
 > [!abstract] 命题（条件逆向核的闭式解）
-> 利用上述引理，条件逆向核 $p(\mathbf{x}_{i-1} \mid \mathbf{x}_i, \mathbf{x}_0)$ 仍是一个各向同性的高斯分布：
+> 利用二次型与高斯分布的对应关系（见 [[机器学习/高斯分布#二次型与高斯分布的统计特征]]），条件逆向核 $p(\mathbf{x}_{i-1} \mid \mathbf{x}_i, \mathbf{x}_0)$ 仍是一个各向同性的高斯分布：
 >
 > $$
 > \begin{aligned}
@@ -235,7 +172,7 @@ $$
 > \right) \\
 > &=: \mathcal{N}\!\left(\mathbf{x}_{i-1}; \boldsymbol{\mu}(\mathbf{x}_i, \mathbf{x}_0, i), \sigma^2(i)\mathbf{I}\right).
 > \end{aligned}
-> \tag{9}
+> \tag{7}
 > $$
 >
 > > [!note]- 证明
@@ -316,7 +253,7 @@ $$
 > >
 > > **求解方差 $\sigma^2(i)\mathbf{I}$ 与均值 $\boldsymbol{\mu}(\mathbf{x}_i, \mathbf{x}_0, i)$：**
 > >
-> > 由 (8) 对 $\mathbf{A}$ 求逆，即得协方差矩阵：
+> > 由 [[机器学习/高斯分布#二次型与高斯分布的统计特征|二次型与高斯分布的对应关系]]（$\boldsymbol{\Sigma} = \mathbf{A}^{-1},\,\boldsymbol{\mu} = \mathbf{A}^{-1}\mathbf{b}$），对 $\mathbf{A}$ 求逆即得协方差矩阵：
 > >
 > > $$
 > > \boldsymbol{\Sigma}_{\mathrm{new}} = \mathbf{A}^{-1} = \frac{1 - \bar{\alpha}_{i-1}}{1 - \bar{\alpha}_i}\beta_i\mathbf{I} =: \sigma^2(i)\mathbf{I}.
@@ -334,7 +271,7 @@ $$
 > > \end{aligned}
 > > $$
 > >
-> > 这就得到了 (9)。$\square$
+> > 这就得到了 (7)。$\square$
 
 ## 训练目标
 
@@ -356,10 +293,10 @@ $$
 > D_{\mathrm{KL}}\!\left(p(\mathbf{x}_{i-1} \mid \mathbf{x}_i, \mathbf{x}_0) \,\middle\|\, p_\phi(\mathbf{x}_{i-1} \mid \mathbf{x}_i)\right)
 > \right] + C,
 > \end{aligned}
-> \tag{10}
+> \tag{8}
 > $$
 >
-> 其中 $C = -\mathbb{E}_{p(\mathbf{x}_i)}\!\left[\mathbb{E}_{p(\mathbf{x}_0 \mid \mathbf{x}_i)}\!\left[D_{\mathrm{KL}}\!\left(p(\mathbf{x}_{i-1} \mid \mathbf{x}_i, \mathbf{x}_0) \,\middle\|\, p(\mathbf{x}_{i-1} \mid \mathbf{x}_i)\right)\right]\right]$ 是与模型参数 $\phi$ 无关的常数。此外，(10) 的理论最优解满足
+> 其中 $C = -\mathbb{E}_{p(\mathbf{x}_i)}\!\left[\mathbb{E}_{p(\mathbf{x}_0 \mid \mathbf{x}_i)}\!\left[D_{\mathrm{KL}}\!\left(p(\mathbf{x}_{i-1} \mid \mathbf{x}_i, \mathbf{x}_0) \,\middle\|\, p(\mathbf{x}_{i-1} \mid \mathbf{x}_i)\right)\right]\right]$ 是与模型参数 $\phi$ 无关的常数。此外，(8) 的理论最优解满足
 >
 > $$
 > p^*(\mathbf{x}_{i-1} \mid \mathbf{x}_i)
@@ -367,11 +304,11 @@ $$
 > = \mathbb{E}_{\mathbf{x}_0 \sim p(\mathbf{x}_0 \mid \mathbf{x}_i)}\!\left[p(\mathbf{x}_{i-1} \mid \mathbf{x}_i, \mathbf{x}_0)\right],
 > \qquad
 > \mathbf{x}_i \sim p_i.
-> \tag{11}
+> \tag{9}
 > $$
 >
 > > [!note]- 证明
-> > **第一部分：等式 (10) 的推导。** 从右端的条件 KL 期望出发，将其改写为积分形式：
+> > **第一部分：等式 (8) 的推导。** 从右端的条件 KL 期望出发，将其改写为积分形式：
 > >
 > > $$
 > > \mathbb{E}_{p(\mathbf{x}_0, \mathbf{x}_i)}\!\left[
@@ -489,9 +426,9 @@ $$
 > > \end{aligned}
 > > $$
 > >
-> > 移项即得 (10)。
+> > 移项即得 (8)。
 > >
-> > **第二部分：最优性 (11) 的证明。** 在参数化族足够丰富的假设下，KL 散度 $D_{\mathrm{KL}}\!\left(p(\mathbf{x}_{i-1} \mid \mathbf{x}_i) \,\middle\|\, p_\phi(\mathbf{x}_{i-1} \mid \mathbf{x}_i)\right)$ 当且仅当 $p^*(\mathbf{x}_{i-1} \mid \mathbf{x}_i) = p(\mathbf{x}_{i-1} \mid \mathbf{x}_i)$ 时取得最小值 $0$，这给出了 (11) 的第一个等号；第二个等号直接由全概率公式
+> > **第二部分：最优性 (9) 的证明。** 在参数化族足够丰富的假设下，KL 散度 $D_{\mathrm{KL}}\!\left(p(\mathbf{x}_{i-1} \mid \mathbf{x}_i) \,\middle\|\, p_\phi(\mathbf{x}_{i-1} \mid \mathbf{x}_i)\right)$ 当且仅当 $p^*(\mathbf{x}_{i-1} \mid \mathbf{x}_i) = p(\mathbf{x}_{i-1} \mid \mathbf{x}_i)$ 时取得最小值 $0$，这给出了 (9) 的第一个等号；第二个等号直接由全概率公式
 > >
 > > $$
 > > p(\mathbf{x}_{i-1} \mid \mathbf{x}_i)
@@ -510,22 +447,22 @@ $$
 := \sum_{i=1}^L \mathbb{E}_{\mathbf{x}_i \sim q(\mathbf{x}_i \mid \mathbf{x}_0)}\!\left[
 D_{\mathrm{KL}}\!\left(p(\mathbf{x}_{i-1} \mid \mathbf{x}_i, \mathbf{x}_0) \,\middle\|\, p_\phi(\mathbf{x}_{i-1} \mid \mathbf{x}_i)\right)
 \right].
-\tag{12}
+\tag{10}
 $$
 
-DDPM 将每个逆向转移核 $p_\phi(\mathbf{x}_{i-1} \mid \mathbf{x}_i)$ 建模为高斯分布，并将其方差固定为条件后验 (9) 的真实方差 $\sigma^2(i)\mathbf{I}$，仅用神经网络学习均值：
+DDPM 将每个逆向转移核 $p_\phi(\mathbf{x}_{i-1} \mid \mathbf{x}_i)$ 建模为高斯分布，并将其方差固定为条件后验 (7) 的真实方差 $\sigma^2(i)\mathbf{I}$，仅用神经网络学习均值：
 
 $$
 p_\phi(\mathbf{x}_{i-1} \mid \mathbf{x}_i)
 := \mathcal{N}\!\left(\mathbf{x}_{i-1}; \boldsymbol{\mu}_\phi(\mathbf{x}_i, i), \sigma^2(i)\mathbf{I}\right).
-\tag{13}
+\tag{11}
 $$
 
 对于两个具有相同各向同性方差的 $D$ 维高斯分布 $P = \mathcal{N}(\boldsymbol{\mu}_1, \sigma^2\mathbf{I})$ 与 $Q = \mathcal{N}(\boldsymbol{\mu}_2, \sigma^2\mathbf{I})$，其 KL 散度化简为均值的欧氏距离平方：
 
 $$
 D_{\mathrm{KL}}(P \| Q) = \frac{1}{2\sigma^2}\|\boldsymbol{\mu}_1 - \boldsymbol{\mu}_2\|_2^2.
-\tag{14}
+\tag{12}
 $$
 
 因此，DDPM 的损失函数化简为加权的均值匹配误差：
@@ -536,7 +473,7 @@ $$
 \mathbb{E}_{\mathbf{x}_0, \mathbf{x}_i \sim p(\mathbf{x}_0, \mathbf{x}_i)}\!\left[
 \left\|\boldsymbol{\mu}_\phi(\mathbf{x}_i, i) - \boldsymbol{\mu}(\mathbf{x}_i, \mathbf{x}_0, i)\right\|_2^2
 \right].
-\tag{15}
+\tag{13}
 $$
 
 ## 模型参数化：$\boldsymbol{\epsilon}$-Prediction 与 $\mathbf{x}$-Prediction
@@ -552,16 +489,16 @@ $$
 $$
 
 > [!abstract] 条件后验均值的噪声参数化
-> 反解出 $\mathbf{x}_0 = \frac{1}{\sqrt{\bar{\alpha}_i}}\!\left(\mathbf{x}_i - \sqrt{1 - \bar{\alpha}_i}\,\boldsymbol{\epsilon}\right)$ 并代入条件后验均值 (9)，消去 $\mathbf{x}_0$ 可得：
+> 反解出 $\mathbf{x}_0 = \frac{1}{\sqrt{\bar{\alpha}_i}}\!\left(\mathbf{x}_i - \sqrt{1 - \bar{\alpha}_i}\,\boldsymbol{\epsilon}\right)$ 并代入条件后验均值 (7)，消去 $\mathbf{x}_0$ 可得：
 >
 > $$
 > \boldsymbol{\mu}(\mathbf{x}_i, \mathbf{x}_0, i)
 > = \frac{1}{\sqrt{\alpha_i}}\!\left(\mathbf{x}_i - \frac{\beta_i}{\sqrt{1 - \bar{\alpha}_i}}\boldsymbol{\epsilon}\right).
-> \tag{16}
+> \tag{14}
 > $$
 >
 > > [!note]- 推导
-> > 将 $\mathbf{x}_0 = \frac{1}{\sqrt{\bar{\alpha}_i}}\!\left(\mathbf{x}_i - \sqrt{1 - \bar{\alpha}_i}\,\boldsymbol{\epsilon}\right)$ 代入 (9) 中的 $\boldsymbol{\mu}(\mathbf{x}_i, \mathbf{x}_0, i)$：
+> > 将 $\mathbf{x}_0 = \frac{1}{\sqrt{\bar{\alpha}_i}}\!\left(\mathbf{x}_i - \sqrt{1 - \bar{\alpha}_i}\,\boldsymbol{\epsilon}\right)$ 代入 (7) 中的 $\boldsymbol{\mu}(\mathbf{x}_i, \mathbf{x}_0, i)$：
 > >
 > > $$
 > > \begin{aligned}
@@ -586,23 +523,23 @@ $$
 > > = \frac{1}{\sqrt{\alpha_i}}.
 > > $$
 > >
-> > 代回即得 (16)。$\square$
+> > 代回即得 (14)。$\square$
 
 由于给定 $\mathbf{x}_i$ 时真实后验均值仅取决于注入的噪声 $\boldsymbol{\epsilon}$，我们可以不直接用神经网络预测均值 $\boldsymbol{\mu}_\phi$，而是用网络 $\boldsymbol{\epsilon}_\phi(\mathbf{x}_i, i)$ 预测注入的随机噪声 $\boldsymbol{\epsilon}$，并将模型均值参数化为
 
 $$
 \boldsymbol{\mu}_\phi(\mathbf{x}_i, i)
 = \frac{1}{\sqrt{\alpha_i}}\!\left(\mathbf{x}_i - \frac{\beta_i}{\sqrt{1 - \bar{\alpha}_i}}\boldsymbol{\epsilon}_\phi(\mathbf{x}_i, i)\right).
-\tag{17}
+\tag{15}
 $$
 
-将 (16) 与 (17) 代入 $\mathcal{L}_{\mathrm{DDPM}}$ 的均值匹配项，两者的 $L_2$ 距离直接化为预测噪声与真实噪声的平方误差：
+将 (14) 与 (15) 代入 $\mathcal{L}_{\mathrm{DDPM}}$ 的均值匹配项，两者的 $L_2$ 距离直接化为预测噪声与真实噪声的平方误差：
 
 $$
 \left\|\boldsymbol{\mu}_\phi(\mathbf{x}_i, i) - \boldsymbol{\mu}(\mathbf{x}_i, \mathbf{x}_0, i)\right\|_2^2
 = \frac{\beta_i^2}{\alpha_i(1 - \bar{\alpha}_i)}\left\|\boldsymbol{\epsilon}_\phi(\mathbf{x}_i, i) - \boldsymbol{\epsilon}\right\|_2^2
 \propto \left\|\boldsymbol{\epsilon}_\phi(\mathbf{x}_i, i) - \boldsymbol{\epsilon}\right\|_2^2.
-\tag{18}
+\tag{16}
 $$
 
 在实践中，去掉随时间步变化的复杂权重系数后，可以得到尺度更一致、训练更稳定的简化损失函数：
@@ -612,18 +549,18 @@ $$
 := \mathbb{E}_{i, \mathbf{x}_0, \boldsymbol{\epsilon}}\!\left[
 \left\|\boldsymbol{\epsilon}_\phi(\mathbf{x}_i, i) - \boldsymbol{\epsilon}\right\|_2^2
 \right].
-\tag{19}
+\tag{17}
 $$
 
 ### $\mathbf{x}$-Prediction（干净样本预测）
 
-另一种等价视角是让神经网络 $\mathbf{x}_\phi(\mathbf{x}_i, i)$ 直接预测清晰原图 $\mathbf{x}_0$。将真实后验均值公式 (9) 中的 $\mathbf{x}_0$ 替换为网络预测值 $\mathbf{x}_\phi(\mathbf{x}_i, i)$：
+另一种等价视角是让神经网络 $\mathbf{x}_\phi(\mathbf{x}_i, i)$ 直接预测清晰原图 $\mathbf{x}_0$。将真实后验均值公式 (7) 中的 $\mathbf{x}_0$ 替换为网络预测值 $\mathbf{x}_\phi(\mathbf{x}_i, i)$：
 
 $$
 \boldsymbol{\mu}_\phi(\mathbf{x}_i, i)
 = \frac{\sqrt{\bar{\alpha}_{i-1}}\,\beta_i}{1 - \bar{\alpha}_i}\mathbf{x}_\phi(\mathbf{x}_i, i)
 + \frac{\sqrt{\alpha_i}(1 - \bar{\alpha}_{i-1})}{1 - \bar{\alpha}_i}\mathbf{x}_i.
-\tag{20}
+\tag{18}
 $$
 
 此时均值匹配损失等价于预测原图与真实原图之间的 $L_2$ 误差：
@@ -632,7 +569,7 @@ $$
 \left\|\boldsymbol{\mu}_\phi(\mathbf{x}_i, i) - \boldsymbol{\mu}(\mathbf{x}_i, \mathbf{x}_0, i)\right\|_2^2
 = \frac{\bar{\alpha}_{i-1}\beta_i^2}{(1 - \bar{\alpha}_i)^2}\left\|\mathbf{x}_\phi(\mathbf{x}_i, i) - \mathbf{x}_0\right\|_2^2
 \propto \left\|\mathbf{x}_\phi(\mathbf{x}_i, i) - \mathbf{x}_0\right\|_2^2.
-\tag{21}
+\tag{19}
 $$
 
 对应的加权训练目标写为
@@ -641,7 +578,7 @@ $$
 \mathbb{E}_{i, \mathbf{x}_0, \boldsymbol{\epsilon}}\!\left[
 \omega_i\left\|\mathbf{x}_\phi(\mathbf{x}_i, i) - \mathbf{x}_0\right\|_2^2
 \right].
-\tag{22}
+\tag{20}
 $$
 
 ### 两种参数化的统一性
@@ -652,7 +589,7 @@ $$
 \mathbf{x}_i
 = \sqrt{\bar{\alpha}_i}\,\mathbf{x}_\phi(\mathbf{x}_i, i)
 + \sqrt{1 - \bar{\alpha}_i}\,\boldsymbol{\epsilon}_\phi(\mathbf{x}_i, i).
-\tag{23}
+\tag{21}
 $$
 
 无论预测噪声 $\boldsymbol{\epsilon}_\phi$ 还是预测干净样本 $\mathbf{x}_\phi$，线性组合后都能重建当前步的带噪观测 $\mathbf{x}_i$。实践中，由于目标噪声 $\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ 在所有时间步始终服从零均值、单位方差的标准高斯分布，相比具有复杂流形结构的 $\mathbf{x}_0$，预测噪声的数值尺度更加稳定（无需繁琐的步长权重平衡），因此 $\boldsymbol{\epsilon}$-prediction 成为经典 DDPM 的主流选择。
