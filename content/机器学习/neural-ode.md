@@ -137,7 +137,17 @@ $$
 \tag{10}
 $$
 
-显式求迹在 $D$ 维空间为 $O(D^2)$。可用*随机迹估计*以无偏随机向量积近似 $\operatorname{tr}(\mathbf{J})$，降低高维似然计算成本。
+显式构造并求迹 $\mathbf{J}=\frac{\partial\mathbf{v}_\phi}{\partial\mathbf{x}}\in\mathbb{R}^{D\times D}$ 需要 $O(D^2)$ 计算与存储。由 [[机器学习/随机估计/trace#随机矩阵的 Hutchinson 迹估计|随机矩阵的 Hutchinson 迹估计]]（取 $\mathbf{A}=\mathbf{J}$），对与状态独立的探针 $\boldsymbol\epsilon$（满足 $\mathbb{E}[\boldsymbol\epsilon\boldsymbol\epsilon^\top]=\mathbf{I}_D$，如 Rademacher 或标准高斯探针）有
+
+$$
+\mathbb{E}\left[\boldsymbol\epsilon^\top\mathbf{J}\boldsymbol\epsilon\right]
+=
+\operatorname{tr}(\mathbf{J})
+=
+\nabla_{\mathbf{x}}\cdot\mathbf{v}_\phi
+$$
+
+即 $\boldsymbol\epsilon^\top\mathbf{J}\boldsymbol\epsilon$ 是散度的无偏估计，可由一次向量–Jacobian 乘积（自动微分）计算，无需显式构造 $\mathbf{J}$。详细推导见 [[neural-ode#附录 C：Hutchinson 随机迹估计|附录 C]]。
 
 ## 附录 B：行列式一阶展开与迹–散度
 
@@ -212,3 +222,91 @@ $$
 > > $$
 > >
 > > 两步合并即得命题结论。此处将 $\mathbf{A}$ 视为固定状态 $\mathbf{x}$ 处的局部雅可比；对 CNF，这正是固定时刻、固定状态下欧拉步的局部一阶展开。
+
+## 附录 C：Hutchinson 随机迹估计
+
+设 $\mathbf{J}(\mathbf{x})=\frac{\partial\mathbf{v}_\phi(\mathbf{x},t)}{\partial\mathbf{x}}\in\mathbb{R}^{D\times D}$ 为固定状态处的 Jacobian。取随机探针 $\boldsymbol\epsilon\in\mathbb{R}^D$，要求它与状态独立且满足
+
+$$
+\mathbb{E}[\boldsymbol\epsilon]=\mathbf{0},
+\qquad
+\mathbb{E}[\boldsymbol\epsilon\boldsymbol\epsilon^\top]=\mathbf{I}_D.
+$$
+
+第二式等价于分量满足 $\mathbb{E}[\epsilon_i\epsilon_j]=\delta_{ij}$。常见选择有：
+
+- Rademacher 探针：各分量独立且等概率取 $\pm1$；
+- 标准高斯探针：$\boldsymbol\epsilon\sim\mathcal{N}(\mathbf{0},\mathbf{I}_D)$。
+
+> [!abstract] 命题（Hutchinson 迹估计）
+> 设 $\mathbf{A}\in\mathbb{R}^{D\times D}$ 固定，$\boldsymbol\epsilon$ 与 $\mathbf{A}$ 独立且满足 $\mathbb{E}[\boldsymbol\epsilon\boldsymbol\epsilon^\top]=\mathbf{I}_D$。则
+>
+> $$
+> \mathbb{E}\left[\boldsymbol\epsilon^\top\mathbf{A}\boldsymbol\epsilon\right]
+> =
+> \operatorname{tr}(\mathbf{A}).
+> $$
+>
+> 特别地，取 $\mathbf{A}=\mathbf{J}(\mathbf{x})$ 得
+>
+> $$
+> \mathbb{E}\left[\boldsymbol\epsilon^\top\mathbf{J}(\mathbf{x})\boldsymbol\epsilon\right]
+> =
+> \operatorname{tr}(\mathbf{J}(\mathbf{x}))
+> =
+> \nabla_{\mathbf{x}}\cdot\mathbf{v}_\phi(\mathbf{x},t).
+> $$
+>
+> > [!note]- 证明
+> > 由 $\boldsymbol\epsilon^\top\mathbf{A}\boldsymbol\epsilon=\sum_{i,j=1}^D A_{ij}\epsilon_i\epsilon_j$ 与期望的线性性，
+> >
+> > $$
+> > \mathbb{E}\left[\boldsymbol\epsilon^\top\mathbf{A}\boldsymbol\epsilon\right]
+> > =
+> > \sum_{i,j=1}^D A_{ij}\,\mathbb{E}[\epsilon_i\epsilon_j]
+> > =
+> > \sum_{i,j=1}^D A_{ij}\delta_{ij}
+> > =
+> > \sum_{i=1}^D A_{ii}
+> > =
+> > \operatorname{tr}(\mathbf{A}).
+> > $$
+> >
+> > 取 $\mathbf{A}=\mathbf{J}(\mathbf{x})$ 时，$A_{ii}=\partial(\mathbf{v}_\phi)_i/\partial x_i$，求和即得散度。一般随机矩阵 $\mathbf{A}$（与探针独立）的版本见 [[机器学习/随机估计/trace#随机矩阵的 Hutchinson 迹估计|随机矩阵的 Hutchinson 迹估计]]。
+
+> [!abstract] 命题（随机二次型的方向导数表示）
+> 设 $\mathbf{v}:\mathbb{R}^D\to\mathbb{R}^D$ 可微，$\mathbf{J}(\mathbf{x})=\frac{\partial\mathbf{v}(\mathbf{x})}{\partial\mathbf{x}}$，$\boldsymbol\epsilon\in\mathbb{R}^D$。记 $g(\mathbf{x})=\boldsymbol\epsilon^\top\mathbf{v}(\mathbf{x})$，则
+>
+> $$
+> \boldsymbol\epsilon^\top\mathbf{J}(\mathbf{x})\boldsymbol\epsilon
+> =
+> \boldsymbol\epsilon^\top\nabla_{\mathbf{x}}g(\mathbf{x}).
+> $$
+>
+> > [!note]- 证明
+> > 由 $\mathrm{d}\mathbf{v}=\mathbf{J}(\mathbf{x})\,\mathrm{d}\mathbf{x}$，
+> >
+> > $$
+> > \mathrm{d}g
+> > =
+> > \boldsymbol\epsilon^\top\mathrm{d}\mathbf{v}
+> > =
+> > \boldsymbol\epsilon^\top\mathbf{J}(\mathbf{x})\,\mathrm{d}\mathbf{x}.
+> > $$
+> >
+> > 另一方面，标量微分规则给出 $\mathrm{d}g=(\nabla_{\mathbf{x}}g)^\top\mathrm{d}\mathbf{x}$（见 [[机器学习/矩阵微分演算|矩阵微分演算]]）。比较 $\mathrm{d}\mathbf{x}$ 的系数得
+> > $\nabla_{\mathbf{x}}g=\mathbf{J}(\mathbf{x})^\top\boldsymbol\epsilon$，故
+> >
+> > $$
+> > \boldsymbol\epsilon^\top\nabla_{\mathbf{x}}g
+> > =
+> > \boldsymbol\epsilon^\top\mathbf{J}(\mathbf{x})^\top\boldsymbol\epsilon
+> > =
+> > \left(\boldsymbol\epsilon^\top\mathbf{J}(\mathbf{x})\boldsymbol\epsilon\right)^\top
+> > =
+> > \boldsymbol\epsilon^\top\mathbf{J}(\mathbf{x})\boldsymbol\epsilon
+> > $$
+> >
+> > （标量等于其转置）。
+
+因此，实际计算时只需对 $g(\mathbf{x})=\boldsymbol\epsilon^\top\mathbf{v}_\phi(\mathbf{x},t)$ 做一次反向模式自动微分，得到 $\nabla_{\mathbf{x}}g=\mathbf{J}^\top\boldsymbol\epsilon$，再与 $\boldsymbol\epsilon$ 作内积即得 $\boldsymbol\epsilon^\top\mathbf{J}\boldsymbol\epsilon$；无需显式构造 $\mathbf{J}$。
