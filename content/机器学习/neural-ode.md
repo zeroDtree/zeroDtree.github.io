@@ -32,12 +32,6 @@ $$
 - _离散 NF_：有限可逆映射链，样本轨迹为折线
 - _连续 CNF_：沿速度场 $\mathbf{v}_\phi$ 的积分曲线平滑演化
 
-## 形式化设定
-
-- _系统方程_：$\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=\mathbf{v}_\phi(\mathbf{x}_t,t)$
-- _状态_：$\mathbf{x}_t\in\mathbb{R}^D$
-- _目标_：设 $\mathbf{x}_0\sim p_{\mathrm{prior}}$，学习 $\mathbf{v}_\phi$ 使终点边缘分布 $p_\phi(\mathbf{x}_T,T)\approx p_{\mathrm{data}}$
-
 ## 瞬时换元公式
 
 设 $\mathbf{x}_t$ 的密度为 $p(\mathbf{x}_t,t)$，且 $\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=\mathbf{v}_\phi(\mathbf{x}_t,t)$。设 $\mathbf{v}_\phi(\cdot,t)\in C^1$，且 ODE 解存在唯一。
@@ -89,6 +83,40 @@ $$
 \tag{7}
 $$
 
+## 训练目标
+
+_训练目标_（MLE）：
+
+$$
+\begin{aligned}
+\mathcal{L}_{\mathrm{NODE}}(\phi)
+&:=
+\mathbb{E}_{\mathbf{x}\sim p_{\mathrm{data}}(\mathbf{x})}\left[\ln p_\phi(\mathbf{x},T)\right] \\
+&=
+\mathbb{E}_{\mathbf{x}\sim p_{\mathrm{data}}(\mathbf{x})}
+\left[
+\ln p_{\mathrm{prior}}(\mathbf{x}_0,0)
+-
+\int_0^T\nabla_{\mathbf{x}}\cdot\mathbf{v}_\phi(\mathbf{x}_t,t)\,\mathrm{d}t
+\right] \\
+&=
+\mathbb{E}_{\mathbf{x}\sim p_{\mathrm{data}}(\mathbf{x})}
+\left[
+\ln p_{\mathrm{prior}}\!\left(
+\mathbf{x}_T-\int_0^T\mathbf{v}_\phi(\mathbf{x}_s,s)\,\mathrm{d}s
+,\,0
+\right)
+-
+\int_0^T\nabla_{\mathbf{x}}\cdot\mathbf{v}_\phi(\mathbf{x}_t,t)\,\mathrm{d}t
+\right]
+\end{aligned}
+\tag{8}
+$$
+
+>[!note]
+> 其中数据点 $\mathbf{x}=\mathbf{x}_T$；$\mathbf{x}_t$ 为以 $\mathbf{x}_T=\mathbf{x}$ 为终值沿 ODE 反向积分（$t:T\to0$）得到的轨迹，$\mathbf{x}_0=\mathbf{x}_T-\int_0^T\mathbf{v}_\phi(\mathbf{x}_s,s)\,\mathrm{d}s$ 为其在 $t=0$ 的落点。与 NF 一样，训练无需从先验采样：只需在数据分布上采样，再沿 ODE 反向积分即得对数似然。
+
+
 ## 离散与连续对称性
 
 | 维度     | 离散 NF                                                                                                                                                            | Neural ODE / CNF                                                                                                           |
@@ -97,29 +125,6 @@ $$
 | 空间度量 | $\ln\lvert\det\frac{\partial\mathbf{f}_k(\mathbf{x}_k)}{\partial\mathbf{x}_k}\rvert$                                                                               | $\nabla_{\mathbf{x}}\cdot\mathbf{v}_\phi=\operatorname{tr}\left(\frac{\partial\mathbf{v}_\phi}{\partial\mathbf{x}}\right)$ |
 | 对数似然 | $\ln p_\phi(\mathbf{x}_L)=\ln p_{\mathrm{prior}}(\mathbf{x}_0)-\sum_{k=0}^{L-1}\ln\lvert\det\frac{\partial\mathbf{f}_k(\mathbf{x}_k)}{\partial\mathbf{x}_k}\rvert$ | $\ln p_\phi(\mathbf{x}_T,T)=\ln p_{\mathrm{prior}}(\mathbf{x}_0,0)-\int_0^T\nabla\cdot\mathbf{v}_\phi\,\mathrm{d}t$        |
 
-## 训练与对数似然
-
-_训练目标_（MLE）：
-
-$$
-\mathcal{L}_{\mathrm{NODE}}(\phi)
-:=
-\mathbb{E}_{\mathbf{x}\sim p_{\mathrm{data}}(\mathbf{x})}\left[\ln p_\phi(\mathbf{x},T)\right]
-\tag{8}
-$$
-
-对给定数据点 $\mathbf{x}$，沿 ODE *反向*积分（$t:T\to0$）计算精确对数似然：
-
-$$
-\ln p_\phi(\mathbf{x},T)
-=
-\ln p_{\mathrm{prior}}(\mathbf{x}_0)
--
-\int_0^T\nabla_{\mathbf{x}}\cdot\mathbf{v}_\phi(\mathbf{x}_t,t)\,\mathrm{d}t
-\tag{9}
-$$
-
-其中 $\frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t}=\mathbf{v}_\phi(\mathbf{x}_t,t)$，初值 $\mathbf{x}_T=\mathbf{x}$；先验项 $\ln p_{\mathrm{prior}}(\mathbf{x}_0)$ 通常有闭式。
 
 ## 高效散度估计
 
