@@ -23,7 +23,7 @@ $$
 
 ### 随机矩阵的 Hutchinson 迹估计
 
-> [!abstract] 定理（随机矩阵的 Hutchinson 迹估计）
+> [!theorem] 随机矩阵的 Hutchinson 迹估计
 > 设随机矩阵 $A\in\mathbb R^{d\times d}$ 满足
 >
 > $$
@@ -115,7 +115,7 @@ $$
 
 ### 随机投影估计平方范数
 
-> [!abstract] 定理（随机投影估计平方范数）
+> [!theorem] 随机投影估计平方范数
 > 设 $\mathbf S\in\mathbb R^d$ 满足
 >
 > $$

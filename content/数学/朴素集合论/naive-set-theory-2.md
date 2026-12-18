@@ -10,7 +10,7 @@ tags:
 
 ## 偏序
 
-> [!abstract] 定理（超限归纳法）
+> [!theorem] 超限归纳法
 > $A$是良序集，$P$是$A$上的某种性质，若$\forall a \in A((\forall b < a(P(b)\text{ is True}))\rightarrow P(a)\text{ is True})$，则$P$对$A$成立
 >
 > > [!note]- 证明

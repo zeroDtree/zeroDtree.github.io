@@ -25,7 +25,7 @@ tags:
 - $CSP_q^d(\mathcal{F}) \equiv_T Holant_q(\mathcal{EQ}_d|\mathcal{F})=Holant_q(\mathcal{EQ}_d \cup \mathcal{F})$
 - Let $\mathcal{F}$ be a set of signatures over a domain of size $q$. If there exists an $\mathcal{F}$-gate with signature $f$, then $\text{Holant}_q(\mathcal{F}, f) \leq_T \text{Holant}_q(\mathcal{F})$.
 
-> [!abstract] 定理（Holant 全息变换）
+> [!theorem] Holant 全息变换
 > Let $\mathcal{F}$ and $\mathcal{G}$ be sets of complex-valued signatures over a domain of size $q$. Suppose $\Omega$ is a bipartite signature grid over $(\mathcal{F} \mid \mathcal{G})$. If $T \in \text{GL}_q(\mathbb{C})$, then $\text{Holant}_q(\Omega; \mathcal{F} \mid \mathcal{G}) = \text{Holant}_q(\Omega'; \mathcal{F}T \mid T^{-1}\mathcal{G}),$ where $\Omega'$ is the corresponding signature grid over $(\mathcal{F}T \mid T^{-1}\mathcal{G})$.
 >
 > > [!note]- 证明

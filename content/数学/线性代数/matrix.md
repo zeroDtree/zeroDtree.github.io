@@ -78,7 +78,7 @@ Let $A = [a_{ij}]\in F^{m \times n}$ and $B = [b_{ij}]\in F^{n \times p}$ be two
 
 #### 5.1.1. Associativity
 
-> [!abstract] 命题（矩阵乘法的结合律）
+> [!proposition] 矩阵乘法的结合律
 > Let $A = [a_{ij}]\in F^{m \times n}$, $B = [b_{ij}]\in F^{n \times p}$, $C = [c_{ij}]\in F^{p \times q}$ be three matrices.
 >
 > $$
@@ -106,7 +106,7 @@ Let $A = [a_{ij}]\in F^{m \times n}$ and $B = [b_{ij}]\in F^{n \times p}$ be two
 
 #### 5.1.2. Distributivity
 
-> [!abstract] 命题（矩阵乘法的分配律）
+> [!proposition] 矩阵乘法的分配律
 > $$
 > A(B + C) = AB + AC
 > $$
@@ -139,7 +139,7 @@ I_n = \begin{bmatrix}
 \end{bmatrix}
 $$
 
-> [!abstract] 命题（单位矩阵的乘法单位元性质）
+> [!proposition] 单位矩阵的乘法单位元性质
 > $I$ is the identity element of $\langle F^{n \times n}, \cdot \rangle$.
 >
 > $$
@@ -235,7 +235,7 @@ $$
 
 Let $A = [a_{ij}]\in F^{m \times n}$ be a matrix. The transpose of $A$ is the matrix $A^T = [a_{ji}]\in F^{n \times m}$ defined by $a_{ji} = a_{ij}$.
 
-> [!abstract] 命题（乘积的转置）
+> [!proposition] 乘积的转置
 > $A \in F^{m \times n}, B \in F^{n \times p}$, we have:
 >
 > $$
@@ -315,7 +315,7 @@ $$
 - $\operatorname{tr}(A^T) = \operatorname{tr}(A)$
 - 若 $A=[a_{ij}],B=[b_{ij}]\in\mathbb C^{m\times n}$，则 $\operatorname{tr}(A^HB)=\displaystyle\sum_{i=1}^m\sum_{j=1}^n\overline{a_{ij}}b_{ij}$
 
-> [!abstract] 命题（矩阵乘积迹的轮换性）
+> [!proposition] 矩阵乘积迹的轮换性
 > $$
 > \operatorname{tr}(AB) = \operatorname{tr}(BA)
 > $$
@@ -561,7 +561,7 @@ $A_{ij}$ is the submatrix of $A$ obtained by deleting the $i$-th row and $j$-th 
 
 Let $A = [a_{ij}]\in F^{n \times n}$ be a square matrix. The adjugate of $A$ is the matrix $A^{\text{\#}}:=\operatorname{adj}(A) = [a^{\text{\#}}_{ij}]\in F^{n \times n}$ defined by $a^{\text{\#}}_{ij} = (-1)^{i+j} \operatorname{det}(A_{ji})$.
 
-> [!abstract] 定理（伴随矩阵恒等式）
+> [!theorem] 伴随矩阵恒等式
 > $$
 > A A^{\text{\#}} = A^{\text{\#}} A = \operatorname{det}(A) I
 > $$

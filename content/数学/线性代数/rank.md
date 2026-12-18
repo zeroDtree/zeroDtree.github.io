@@ -37,7 +37,7 @@ Left multiplication uses an $m \times m$ elementary matrix; right multiplication
 
 The inverses above are two-sided, so every elementary matrix is invertible. A product of elementary matrices is invertible, with $(E_k\cdots E_1)^{-1}=E_1^{-1}\cdots E_k^{-1}$.
 
-> [!abstract] 命题（可逆矩阵乘法对行空间与列空间的作用）
+> [!proposition] 可逆矩阵乘法对行空间与列空间的作用
 > Let $P\in F^{m \times m}$ and $Q\in F^{n \times n}$ be invertible. Then
 >
 > $$
@@ -104,7 +104,7 @@ The common value equals the number of pivots in the reduced row echelon form of 
 
 ## 可逆
 
-> [!abstract] 命题（方阵可逆与列向量构成基等价）
+> [!proposition] 方阵可逆与列向量构成基等价
 > Let $A = [v_1\ \cdots\ v_n] \in F^{n \times n}$, where $v_i \in F^n$ is column $i$ of $A$.
 >
 > $A$ is invertible if and only if $v_1,\ldots,v_n$ is a basis of $F^n$.

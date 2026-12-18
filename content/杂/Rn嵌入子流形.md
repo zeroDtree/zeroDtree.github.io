@@ -28,7 +28,7 @@ If $\mathcal{M}$ is a linear (sub)space, we also call it a linear manifold.
 
 **Lemma.** (Inverse function theorem). Suppose $U \subseteq \mathcal{E}$ and $V \subseteq \mathcal{F}$ are open subsets of linear spaces of the same dimension, and $F: U \to V$ is smooth. If $DF(x)$ is invertible at some point $x \in U$, then there exist neighborhoods $U' \subseteq U$ of $x$ and $V' \subseteq V$ of $F(x)$ such that $F|_{U'}: U' \to V'$ (the restriction of $F$ to $U'$ and $V'$) is a diffeomorphism. 即光滑函数如果的雅可比矩阵如果可逆，则存在局部微分同胚。
 
-> [!abstract] 引理（嵌入子流形的等价定义）
+> [!lemma] 嵌入子流形的等价定义
 > 设 $\mathcal{E}$ 是一个 $d$ 维线性空间。$\mathcal{E}$ 的子集 $\mathcal{M}$ 是 $\mathcal{E}$ 的维数为 $n = d - k$ 的嵌入子流形，当且仅当对于每个 $x \in \mathcal{M}$，存在 $x$ 在 $\mathcal{E}$ 中的邻域 $U$，$\mathbb{R}^d$ 中的开集 $V$ 以及微分同胚映射 $F: U \to V$，使得 $F(\mathcal{M} \cap U) = E \cap V$，其中 $E = \{y \in \mathbb{R}^d: y_{n+1} = \cdots = y_d = 0\}$ 是 $\mathbb{R}^d$ 的线性子空间。
 >
 > > [!note]- 证明
@@ -65,7 +65,7 @@ If $\mathcal{M}$ is a linear (sub)space, we also call it a linear manifold.
 > >
 > > $\Leftarrow$ 待证明（后面的证明不需要这个充分性）
 
-> [!abstract] 引理（切空间与局部定义函数的核）
+> [!lemma] 切空间与局部定义函数的核
 > $T_xM$ is a linear space, and $Ker(Dh(x))=T_xM$.
 >
 > > [!note]- 证明
@@ -118,7 +118,7 @@ If $\mathcal{M}$ is a linear (sub)space, we also call it a linear manifold.
 > >
 > > 有$DF^{-1}$的线性性、可逆性，以及$v$的任意性，所以$T_xM$包含一个维度与$Ker(Dh(x))$相同的线性子空间。因此$T_xM=Ker(Dh(x))$。
 
-> [!abstract] 命题（嵌入子流形是光滑流形）
+> [!proposition] 嵌入子流形是光滑流形
 > 上述定义的嵌入子流形是光滑流形。
 >
 > > [!note]- 证明

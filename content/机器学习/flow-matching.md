@@ -335,7 +335,7 @@ $$
 
 ## 附录 A：后验期望诱导全局 CE
 
-> [!abstract] 命题（后验期望速度场满足全局 CE）
+> [!proposition] 后验期望速度场满足全局 CE
 > 设对几乎所有 $\mathbf{z}$，条件路径与条件速度满足条件连续性方程
 >
 > $$
@@ -391,7 +391,7 @@ $$
 
 ## 附录 B：FM 与 CFM 损失等价
 
-> [!abstract] 命题（CFM 与 FM 同梯度）
+> [!proposition] CFM 与 FM 同梯度
 > 设 $\mathcal{L}_{\mathrm{FM}}$、$\mathcal{L}_{\mathrm{CFM}}$ 如主文所定义，且
 >
 > $$
@@ -499,7 +499,7 @@ $$
 
 ## 附录 C：高斯路径的闭式速度场
 
-> [!abstract] 命题（高斯路径的闭式速度场）
+> [!proposition] 高斯路径的闭式速度场
 > 在*概率路径优先*下，设已指定 $p_t(\cdot\mid\mathbf{z})=\mathcal{N}\left(\mu_t(\mathbf{z}),\sigma_t(\mathbf{z})^2\mathbf{I}\right)$ 且 $\sigma_t(\mathbf{z})>0$。
 > 典范仿射流
 >
@@ -549,7 +549,7 @@ $$
 
 ## 附录 D：速度场通解
 
-> [!abstract] 命题（诱导同一边缘密度的速度场通解）
+> [!proposition] 诱导同一边缘密度的速度场通解
 > 设基础场 $\mathbf{v}_t(\mathbf{x})$ 满足连续性方程
 >
 > $$
@@ -616,7 +616,7 @@ $$
 
 ## 附录 E：高斯卷积的逐点收敛
 
-> [!abstract] 命题（高斯卷积逐点逼近）
+> [!proposition] 高斯卷积逐点逼近
 > 设 $q:\mathbb{R}^d\to\mathbb{R}$ 连续，且存在 $M<\infty$ 使 $0\le q(\mathbf{x})\le M$。则对每个固定的 $\mathbf{x}\in\mathbb{R}^d$，
 >
 > $$

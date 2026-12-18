@@ -10,7 +10,7 @@ tags:
 
 #### 有限个半环的笛卡尔积(Cartesian product, or direct product)是半环
 
-> [!abstract] 命题（有限个半环的笛卡尔积是半环）
+> [!proposition] 有限个半环的笛卡尔积是半环
 > $\mathcal{E}_i$为$\Omega_i$上的半环，则$\mathcal{S} = \mathcal{E}_1 \times \mathcal{E}_2 \times \cdots \times \mathcal{E}_n$为半环.
 >
 > > [!note]- 证明
@@ -50,7 +50,7 @@ tags:
 
 #### 半环实例
 
-> [!abstract] 命题（左闭右开区间族是半环）
+> [!proposition] 左闭右开区间族是半环
 > $\mathcal{E} = \{[a, b) \mid a, b \in \mathbb{R}\}$ 是半环
 >
 > > [!note]- 证明

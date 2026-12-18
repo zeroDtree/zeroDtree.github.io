@@ -10,7 +10,7 @@ Cholesky 分解把实对称正定矩阵写成 $A=LL^\top$，其中 $L$ 为下三
 
 ## 定理
 
-> [!abstract] 定理（Cholesky 分解）
+> [!theorem] Cholesky 分解
 > 设 $A\in\mathbb{R}^{n\times n}$ 实对称正定。则存在唯一的下三角矩阵 $L$，其对角元均为正，使得
 >
 > $$

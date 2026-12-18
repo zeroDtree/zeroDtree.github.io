@@ -82,7 +82,7 @@ if $f$ is holomorphic in all of $\mathbb{C}$ we say that $f$ is **entire**.
 
 ### 3.1. Cauchy-Riemann equations
 
-> [!abstract] 命题（Cauchy–Riemann 方程）
+> [!proposition] Cauchy–Riemann 方程
 > Let $z,z_0 \in \Omega$, $z = x + iy$, $z_0 = x_0 + iy_0$, if $f(x+iy) = u(x,y) + iv(x,y)$ be holomorphic in $\Omega$. Then
 >
 > $$

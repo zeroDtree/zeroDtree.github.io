@@ -46,7 +46,7 @@ $C = U \Lambda_C U^T, U \in \mathbb{R}^{m \times m}$
 
 #### 2.1. proposition
 
-> [!abstract] 命题（$A^T A$ 与 $A A^T$ 的非零特征值及几何重数相同）
+> [!proposition] $A^T A$ 与 $A A^T$ 的非零特征值及几何重数相同
 > $B$ and $C$ have the same non-zero eigenvalues with the same multiplicity(geometric multiplicity).
 >
 > > [!note]- 证明
@@ -97,7 +97,7 @@ $C = U \Lambda_C U^T, U \in \mathbb{R}^{m \times m}$
 
 #### 2.2. proposition
 
-> [!abstract] 命题（$A$ 与 $A^T A$ 的零空间相等）
+> [!proposition] $A$ 与 $A^T A$ 的零空间相等
 > $$
 > Ker(A) = Ker(A^T A)
 > $$

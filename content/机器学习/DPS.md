@@ -132,7 +132,7 @@ $$
 
 ## 命题 2（Jensen 间隙上界）
 
-> [!abstract] 命题（Jensen 间隙上界）
+> [!proposition] Jensen 间隙上界
 > 设 $\boldsymbol X\in\mathbb R^n$ 是随机向量，其 $\alpha$ 阶绝对中心矩有限（$\alpha>0$）。记
 >
 > $$
@@ -165,7 +165,7 @@ $$
 
 ## 引理 2（一维高斯密度是 Lipschitz 的）
 
-> [!abstract] 引理（一维高斯密度是 Lipschitz 的）
+> [!lemma] 一维高斯密度是 Lipschitz 的
 > 设 $\phi:\mathbb R\to\mathbb R$ 是均值为 $\mu$、方差为 $\sigma^2>0$ 的一维高斯密度，则存在有限常数 $L>0$，使对任意 $x,y\in\mathbb R$ 有
 >
 > $$
@@ -181,7 +181,7 @@ $$
 
 ## 引理 3（各向同性多元高斯密度是 Lipschitz 的）
 
-> [!abstract] 引理（各向同性多元高斯密度是 Lipschitz 的）
+> [!lemma] 各向同性多元高斯密度是 Lipschitz 的
 > 设 $\phi:\mathbb R^d\to\mathbb R$ 是均值为 $\boldsymbol\mu$、协方差为 $\sigma^2\boldsymbol I$ 的高斯密度（$\sigma^2>0$），则存在有限常数 $L>0$，使对任意 $\boldsymbol x,\boldsymbol y\in\mathbb R^d$ 有
 >
 > $$
@@ -213,7 +213,7 @@ $$
 
 ## 定理 1（DPS 的近似误差上界）
 
-> [!abstract] 定理（DPS 的近似误差上界）
+> [!theorem] DPS 的近似误差上界
 > 考虑测量模型
 >
 > $$

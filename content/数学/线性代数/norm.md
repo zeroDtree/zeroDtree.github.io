@@ -112,7 +112,7 @@ $$
 }
 $$
 
-> [!abstract] 命题（诱导 $p$-范数是范数）
+> [!proposition] 诱导 $p$-范数是范数
 > 由上式定义的 $\|A\|_p$ 是 $\mathbb C^{m\times n}$ 上的范数。
 >
 > > [!note]- 证明
@@ -133,7 +133,7 @@ $$
 
 ### 次乘性
 
-> [!abstract] 命题（诱导 $p$-范数的次乘性）
+> [!proposition] 诱导 $p$-范数的次乘性
 > 设 $A\in\mathbb C^{m\times n}$、$B\in\mathbb C^{n\times k}$。则
 >
 > $$
@@ -165,7 +165,7 @@ $$
 
 ### 诱导 $1$-范数
 
-> [!abstract] 命题（诱导 $1$-范数）
+> [!proposition] 诱导 $1$-范数
 > 诱导 $1$-范数等于绝对列和的最大值：
 >
 > $$
@@ -206,7 +206,7 @@ $$
 
 ### 诱导 $\infty$-范数
 
-> [!abstract] 命题（诱导 $\infty$-范数）
+> [!proposition] 诱导 $\infty$-范数
 > 诱导 $\infty$-范数等于绝对行和的最大值：
 >
 > $$
@@ -268,7 +268,7 @@ $$
 }
 $$
 
-> [!abstract] 命题（谱范数的特征值表示）
+> [!proposition] 谱范数的特征值表示
 > 
 > $$
 > \boxed{
@@ -307,7 +307,7 @@ $$
 
 ### 谱范数的酉不变性
 
-> [!abstract] 命题（谱范数的酉不变性）
+> [!proposition] 谱范数的酉不变性
 > 设
 >
 > $$
@@ -399,7 +399,7 @@ $$
 
 ### Frobenius 范数的酉不变性
 
-> [!abstract] 命题（Frobenius 范数的酉不变性）
+> [!proposition] Frobenius 范数的酉不变性
 > 设 $Q\in\mathbb C^{m\times m}$、$W\in\mathbb C^{n\times n}$ 为酉矩阵。则
 >
 > $$
@@ -431,7 +431,7 @@ $$
 
 ### 乘积估计
 
-> [!abstract] 命题（Frobenius 范数的乘积估计）
+> [!proposition] Frobenius 范数的乘积估计
 > 设 $A\in\mathbb C^{m\times n}$、$B\in\mathbb C^{n\times k}$。则
 >
 > $$
@@ -477,7 +477,7 @@ $$
 
 ### 谱范数与 Frobenius 范数
 
-> [!abstract] 命题（谱范数与 Frobenius 范数的比较）
+> [!proposition] 谱范数与 Frobenius 范数的比较
 > $$
 > \boxed{
 > \|A\|_2
@@ -533,7 +533,7 @@ $$
 
 ### $1$-范数、$\infty$-范数与谱范数
 
-> [!abstract] 命题（谱范数与 $1$-范数、$\infty$-范数）
+> [!proposition] 谱范数与 $1$-范数、$\infty$-范数
 > $$
 > \boxed{
 > \|A\|_2
@@ -580,7 +580,7 @@ $$
 \rho(A):=\max_{\lambda\in\sigma(A)}|\lambda|.
 $$
 
-> [!abstract] 命题（谱半径不超过诱导范数）
+> [!proposition] 谱半径不超过诱导范数
 > 对任意诱导范数，
 >
 > $$

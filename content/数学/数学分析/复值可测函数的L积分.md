@@ -12,7 +12,7 @@ tags:
 
 若 $\mathbf{f}, \mathbf{g}$ 为 $\Omega$ 上的复值可测可积函数，$\alpha = a + ib \in \mathbb{C}$ 为复常数，则其积分满足以下性质：
 
-> [!abstract] 命题（复值 $L$ 积分的线性性）
+> [!proposition] 复值 $L$ 积分的线性性
 > **线性性（Linearity）**：
 >
 > $$\int (\mathbf{f} + \mathbf{g}) d\mu = \int \mathbf{f} d\mu + \int \mathbf{g} d\mu$$
@@ -38,7 +38,7 @@ tags:
 > >
 > > 证毕。
 
-> [!abstract] 命题（复值 $L$ 积分的复齐次性）
+> [!proposition] 复值 $L$ 积分的复齐次性
 > **复齐次性（Complex Homogeneity）**：
 >
 > $$\int \alpha \mathbf{f} d\mu = \alpha \int \mathbf{f} d\mu \quad (\forall \alpha \in \mathbb{C})$$
@@ -68,7 +68,7 @@ tags:
 > >
 > > 证毕。
 
-> [!abstract] 命题（复值 $L$ 积分的几乎处处相等性）
+> [!proposition] 复值 $L$ 积分的几乎处处相等性
 > **几乎处处相等性（a.e. Equality）**：
 >    若 $\mathbf{f} = \mathbf{g} \quad \text{a.e.}$，则 $\int \mathbf{f} d\mu = \int \mathbf{g} d\mu$。
 >
@@ -84,7 +84,7 @@ tags:
 > > 代入复值积分定义式，两积分必然相等。
 > > 证毕。
 
-> [!abstract] 命题（复值 $L$ 积分的模长三角不等式）
+> [!proposition] 复值 $L$ 积分的模长三角不等式
 > **模长三角不等式（Triangle Inequality for Integrals）**：
 >
 > $$\left| \int \mathbf{f} d\mu \right| \le \int |\mathbf{f}| d\mu$$
@@ -129,7 +129,7 @@ tags:
 > >
 > > Q.E.D.
 
-> [!abstract] 命题（复值 $L$ 积分的共轭不变性）
+> [!proposition] 复值 $L$ 积分的共轭不变性
 > **共轭不变性（Conjugate Invariance）**：
 >
 > $$\int \overline{\mathbf{f}} d\mu = \overline{\int \mathbf{f} d\mu}$$

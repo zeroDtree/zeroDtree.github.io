@@ -26,7 +26,7 @@ $$
 
 ### Frobenius norm and singular value
 
-> [!abstract] 命题（Frobenius 范数与奇异值的关系）
+> [!proposition] Frobenius 范数与奇异值的关系
 > $$
 > \|A\|_F = \sqrt{\sum_{i=1}^r \sigma_i^2}
 > $$
@@ -52,7 +52,7 @@ $$
 
 ### Orthogonal matrix do not change the spectral norm
 
-> [!abstract] 命题（谱范数的正交不变性）
+> [!proposition] 谱范数的正交不变性
 > $$
 > \|A\|_2 = \|J A \|_2 = \| A K\|_2, \forall J, K \in \mathbb{R}^{m \times m} \text{ is orthogonal matrix}
 > $$

@@ -46,7 +46,7 @@ A nondeterministic finite automaton is a 5-tuple $\left(Q, \Sigma, \delta, q_0, 
 
 Note: $\Sigma_{\varepsilon}$ 中包含一个空字符 $\varepsilon$
 
-> [!abstract] 定理（DFA 与 NFA 等价）
+> [!theorem] DFA 与 NFA 等价
 > 只需证明: Every nondeterministic finite automaton has an equivalent deterministic finite automaton.
 >
 > ```

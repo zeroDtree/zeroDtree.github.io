@@ -118,7 +118,7 @@ $$
 
 ## 附录 A：仿射耦合的对数行列式
 
-> [!abstract] 命题（仿射耦合的对数雅可比）
+> [!proposition] 仿射耦合的对数雅可比
 > 将输入分块为 $\mathbf{z}=(\mathbf{z}_a,\mathbf{z}_b)$，定义仿射耦合
 >
 > $$
@@ -208,7 +208,7 @@ $$
 
 ## 附录 B：矩阵行列式引理
 
-> [!abstract] 引理（矩阵行列式引理，秩一情形）
+> [!lemma] 矩阵行列式引理，秩一情形
 > 设 $\mathbf{u},\mathbf{v}\in\mathbb{R}^D$，则
 >
 > $$
@@ -271,7 +271,7 @@ $$
 
 ## 附录 C：平面流的对数行列式
 
-> [!abstract] 命题（平面流的对数雅可比）
+> [!proposition] 平面流的对数雅可比
 > 设 $\mathbf{u},\mathbf{w}\in\mathbb{R}^D$，$b\in\mathbb{R}$，$h:\mathbb{R}\to\mathbb{R}$ 可微。定义平面流
 >
 > $$

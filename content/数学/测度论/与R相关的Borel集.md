@@ -27,7 +27,7 @@ $\mathbb{R}^n$上内积诱导范数，范数诱导度量，从而使得$\mathbb{
 
 $n$个$\mathbb{R}$可以制作一个积空间，从而使得$\mathbb{R}^n$成为一个拓扑空间$(B, \tau_B)$，简记为$B$
 
-> [!abstract] 命题（$\mathbb{R}^n$ 上的度量拓扑与积拓扑相等）
+> [!proposition] $\mathbb{R}^n$ 上的度量拓扑与积拓扑相等
 > $\mathbb{R}^n$ 上由内积范数诱导的度量拓扑空间 $(A, \tau_A)$ 与 $n$ 个 $\mathbb{R}$ 的积拓扑空间 $(B, \tau_B)$ 相等，即 $A=B$；且所有开矩形构成的集合是 $\mathbb{R}^n$ 的一个拓扑基。
 >
 > > [!note]- 证明

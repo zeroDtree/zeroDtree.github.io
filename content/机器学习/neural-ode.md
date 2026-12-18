@@ -151,7 +151,7 @@ $$
 
 ## 附录 B：行列式一阶展开与迹–散度
 
-> [!abstract] 命题（行列式一阶展开与迹–散度恒等式）
+> [!proposition] 行列式一阶展开与迹–散度恒等式
 > 设 $\mathbf{A}\in\mathbb{R}^{D\times D}$ 固定，且 $\Delta t$ 充分小使 $\mathbf{I}+\Delta t\mathbf{A}$ 可逆。则
 >
 > $$
@@ -238,7 +238,7 @@ $$
 - Rademacher 探针：各分量独立且等概率取 $\pm1$；
 - 标准高斯探针：$\boldsymbol\epsilon\sim\mathcal{N}(\mathbf{0},\mathbf{I}_D)$。
 
-> [!abstract] 命题（Hutchinson 迹估计）
+> [!proposition] Hutchinson 迹估计
 > 设 $\mathbf{A}\in\mathbb{R}^{D\times D}$ 固定，$\boldsymbol\epsilon$ 与 $\mathbf{A}$ 独立且满足 $\mathbb{E}[\boldsymbol\epsilon\boldsymbol\epsilon^\top]=\mathbf{I}_D$。则
 >
 > $$
@@ -274,7 +274,7 @@ $$
 > >
 > > 取 $\mathbf{A}=\mathbf{J}(\mathbf{x})$ 时，$A_{ii}=\partial(\mathbf{v}_\phi)_i/\partial x_i$，求和即得散度。一般随机矩阵 $\mathbf{A}$（与探针独立）的版本见 [[机器学习/随机估计/trace#随机矩阵的 Hutchinson 迹估计|随机矩阵的 Hutchinson 迹估计]]。
 
-> [!abstract] 命题（随机二次型的方向导数表示）
+> [!proposition] 随机二次型的方向导数表示
 > 设 $\mathbf{v}:\mathbb{R}^D\to\mathbb{R}^D$ 可微，$\mathbf{J}(\mathbf{x})=\frac{\partial\mathbf{v}(\mathbf{x})}{\partial\mathbf{x}}$，$\boldsymbol\epsilon\in\mathbb{R}^D$。记 $g(\mathbf{x})=\boldsymbol\epsilon^\top\mathbf{v}(\mathbf{x})$，则
 >
 > $$

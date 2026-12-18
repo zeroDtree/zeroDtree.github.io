@@ -32,7 +32,7 @@ $$
 
 其中 $Q$ 正交，$\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_d)$；记 $Q=[\mathbf{q}_1,\ldots,\mathbf{q}_d]$，则 $\mathbf{v}_j=S^{-\top}\mathbf{q}_j$。
 
-> [!abstract] 命题（单个方向的极值）
+> [!proposition] 单个方向的极值
 > 设 $A$ 实对称，$B\succ0$。对任意非零 $\mathbf{w}$，
 >
 > $$
@@ -77,7 +77,7 @@ $$
 > >
 > > 这是 $\lambda_i$ 的加权平均，故位于 $[\lambda_1,\lambda_d]$。取 $\mathbf{z}=\pm\mathbf{e}_1$ 或 $\pm\mathbf{e}_d$ 即分别达到下界与上界；重根时对应特征子空间中的任意 $B$-单位向量都可取。$\square$
 
-> [!abstract] 命题（逐次变分，最小值）
+> [!proposition] 逐次变分，最小值
 > 设前 $j-1$ 个方向取为 $\mathbf{v}_1,\ldots,\mathbf{v}_{j-1}$。则
 >
 > $$
@@ -124,7 +124,7 @@ $$
 > >
 > > 反过来，任取该子空间中的 $B$-单位向量 $\mathbf{w}$：它由 $\mathbf{v}_i\ (i\ge j)$ 张成，与 $\mathbf{v}_1,\ldots,\mathbf{v}_{j-1}$ 都 $B$-正交，满足全部约束，且 $\mathbf{w}^\top A\mathbf{w}=\lambda_j\|\mathbf{w}\|_B^2=\lambda_j$，故等号可达。单根时该子空间为 $\mathbb{R}\mathbf{v}_j$，即 $\mathbf{w}=\pm\mathbf{v}_j$。$\square$
 
-> [!abstract] 命题（逐次变分，最大值）
+> [!proposition] 逐次变分，最大值
 > 设后 $d-j$ 个方向取为 $\mathbf{v}_{j+1},\ldots,\mathbf{v}_d$。则
 >
 > $$
@@ -173,7 +173,7 @@ $$
 
 ## 矩阵形式
 
-> [!abstract] 定理（矩阵形式的最小值）
+> [!theorem] 矩阵形式的最小值
 > 设 $A$ 实对称，$B\succ0$，$1\le m\le d$。则
 >
 > $$
@@ -273,7 +273,7 @@ $$
 > >
 > > 且 $W^\top BW=I_m$，所以下界达到。$\square$
 
-> [!abstract] 命题（矩阵形式的最大值）
+> [!proposition] 矩阵形式的最大值
 > 设 $A$ 实对称，$B\succ0$，$1\le m\le d$。则
 >
 > $$
@@ -342,7 +342,7 @@ $$
 
 约束二次规划也会导出同一特征值方程。
 
-> [!abstract] 命题（约束二次规划与广义 Rayleigh 商）
+> [!proposition] 约束二次规划与广义 Rayleigh 商
 > 设 $A$ 实对称，$B\succ0$。约束问题
 >
 > $$

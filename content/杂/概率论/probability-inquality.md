@@ -31,7 +31,7 @@ tags:
 
 ## statement
 
-> [!abstract] 定理（Markov 不等式）
+> [!theorem] Markov 不等式
 > If $X$ is a nonnegative random variable and $a>0$, then the probability that $X$ is at least $a$ is at most the expectation of $X$ divided by $a$
 >
 > $$
@@ -81,7 +81,7 @@ tags:
 > > $\mathrm{P}(X \geq a) \leq \frac{\mathrm{E}(X)}{a}$
 ## corollaries
 
-> [!abstract] 推论（Markov 不等式的单调变换形式）
+> [!corollary] Markov 不等式的单调变换形式
 > $\phi$ is a nondecreasing nonnegative fundction
 >
 > $$
@@ -97,7 +97,7 @@ tags:
 
 ## statement
 
-> [!abstract] 定理（Chebyshev 不等式）
+> [!theorem] Chebyshev 不等式
 > 对任意 $a>0$，
 >
 > $$
@@ -128,7 +128,7 @@ tags:
 
 ### statement
 
-> [!abstract] 引理（Hoeffding 引理）
+> [!lemma] Hoeffding 引理
 > Let $X$ be a random variable with $E[X]=0$ and $a \leq X \leq b$ with $b>a$. Then, for any $t>0$, the following inequality holds:
 >
 > $$
@@ -171,7 +171,7 @@ tags:
 > > \phi(t)=\phi(0)+t \phi^{\prime}(0)+\frac{t^2}{2} \phi^{\prime \prime}(\theta) \leq t^2 \frac{(b-a)^2}{8},
 > > $$
 
-> [!abstract] 定理（Hoeffding 不等式）
+> [!theorem] Hoeffding 不等式
 > Let $X_1, \ldots, X_m$ be independent random variables with $X_i$ taking values in $\left[a_i, b_i\right]$ for all $i \in[1, m]$. Then for any $\epsilon>0$, the following inequalities hold for $S_m=\sum_{i=1}^m X_i$ :
 >
 > $$
@@ -210,7 +210,7 @@ $$
 
 ## Theorem Azuma's inequality
 
-> [!abstract] 定理（Azuma 不等式）
+> [!theorem] Azuma 不等式
 > Let $V_1, V_2, \ldots$ be a martingale difference sequence with respect to the random variables $X_1, X_2, \ldots$, and assume that for all $i>0$ there is a constant $c_i \geq 0$ and random variable $Z_i$, which is a function of $X_1, \ldots, X_{i-1}$, that satisfy
 >
 > $$
@@ -242,7 +242,7 @@ $$
 > > where we chose $t=4 \epsilon / \sum_{i=1}^m c_i^2$ to minimize the upper bound. This proves the first statement of the theorem, and the second statement is shown in a similar way.
 > > ($if\ F1\subseteq F2,\ then\ E[E[Y|F1]|F2] = E[E[Y|F2]|F1] = E[Y|F1]$)
 
-> [!abstract] 定理（McDiarmid 不等式）
+> [!theorem] McDiarmid 不等式
 > Let $X_1, \ldots, X_m \in \mathcal{X}^m$ be a set of $m \geq 1$ independent random variables and assume that there exist $c_1, \ldots, c_m>0$ such that $f: \mathcal{X}^m \rightarrow \mathbb{R}$ satisfies the following conditions:
 >
 > $$

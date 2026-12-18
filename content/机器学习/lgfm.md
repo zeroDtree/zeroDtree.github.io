@@ -57,7 +57,7 @@ $$
 
 其中 $\Delta$ 为拉普拉斯算子，$p_1^u\left(\phi_1\left(\mathbf{x}_0\right)\right)$ 为在无条件向量场 $\mathbf{u}$ 的作用下的 $p_1$，称 $-\nabla l\left(\phi_t\left(\mathbf{x}_0\right), \mathbf{x}_1\right)$ 为损失指导向量场（Loss-Guidance Vector Feild）或指导向量场（Guidance Vector Feild）。从式 (2) 可以看出，条件分数场会放大在损失函数景观为谷底的路径（对应着拉普拉斯散度大于0），抑制在损失函数景观为峰顶的路径（对应着拉普拉斯散度小于0）。
 
-> [!abstract] 定义（梯度与拉普拉斯算子）
+> [!definition] 梯度与拉普拉斯算子
 > 对标量场 $f(\mathbf{x}): \mathbb{R}^d \mapsto \mathbb{R}$，其梯度定义为：
 >
 > $$

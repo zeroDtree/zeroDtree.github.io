@@ -17,7 +17,7 @@ $W \approx W_{sign} \odot (ab^T)$
 
 ## proposition 1
 
-> [!abstract] 命题（符号-数值分解的矩阵乘法重排）
+> [!proposition] 符号-数值分解的矩阵乘法重排
 > $\mathbf{X} \mathbf{W}^{\mathrm{T}} \approx\left[\left(\mathbf{X} \odot \mathbf{b}^{\mathrm{T}}\right) \mathbf{W}_{\text {sign }}^{\mathrm{T}}\right] \odot \mathbf{a}^{\mathrm{T}}$
 > 这个命题的是为了得到想到的网络结构。其中$b^T$赋给模型架构里的$g$，$a^T$赋给$h$。$X\odot b^T$操作表示对$b^T$进行广播（$b^T$是一个行向量，广播的意思就是把$b^T$一行一行重复地排列下去，直到和X的形状一样。），然后和X作hadamard积。
 >
@@ -37,7 +37,7 @@ $W \approx W_{sign} \odot (ab^T)$
 
 ## lemma 1
 
-> [!abstract] 引理（绝对值矩阵的最大奇异值下界）
+> [!lemma] 绝对值矩阵的最大奇异值下界
 > Let $\sigma_i(\mathbf{W})$ denote the $i$-th biggest singular value of matrix $\mathbf{W}$. The following inequality holds:
 >
 > $$
@@ -74,7 +74,7 @@ $W \approx W_{sign} \odot (ab^T)$
 
 ## proposition 2
 
-> [!abstract] 命题（SVID 秩 1 近似的 Frobenius 误差上界）
+> [!proposition] SVID 秩 1 近似的 Frobenius 误差上界
 > Given matrices $\mathbf{W}$ and $|\mathbf{W}|$, $\mathbf{W}=\mathbf{W}_{\text {sign }} \odot|\mathbf{W}|$. We decompose these matrices in the way $\mathbf{W}=\mathbf{a} \mathbf{b}^{\mathrm{T}}+\mathbf{E}_1$ and $|\mathbf{W}|=\tilde{\mathbf{a}} \tilde{\mathbf{b}}^{\mathrm{T}}+\mathbf{E}_2$, where $\mathbf{E}_i$ denotes the error matrices. In terms of the Frobenius-norm, the SVID is closer to the original matrix $\mathbf{W}$ :
 >
 > $$

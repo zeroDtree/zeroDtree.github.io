@@ -42,7 +42,7 @@ $$(c(x \cdot y))_i = x_i (c y_i) = (x \cdot (cy))_i$$
 
 #### 2.2.1. 一般 $\ell^p$ 范数的证明
 
-> [!abstract] 命题（$\ell^p$ 范数的次可乘性）
+> [!proposition] $\ell^p$ 范数的次可乘性
 > 对任意 $p \ge 1$ 及 $x, y \in \mathbb{R}^n$，$\ell^p$ 范数满足次可乘性：
 >
 > $$
@@ -80,7 +80,7 @@ $$(c(x \cdot y))_i = x_i (c y_i) = (x \cdot (cy))_i$$
 
 #### 2.2.2. $\ell^\infty$ 范数（上确界范数）的证明
 
-> [!abstract] 命题（$\ell^\infty$ 范数的次可乘性）
+> [!proposition] $\ell^\infty$ 范数的次可乘性
 > 对任意 $x, y \in \mathbb{R}^n$，$\ell^\infty$ 范数满足次可乘性：
 >
 > $$
@@ -162,21 +162,21 @@ $$
 
 常见范数的验证：
 
-> [!abstract] 命题（$\ell^1$ 范数的单调性）
+> [!proposition] $\ell^1$ 范数的单调性
 > 若 $|x|\le |y|$，则 $\|x\|_1\le\|y\|_1$。
 >
 > > [!note]- 证明
 > > **$\ell^1$ 范数**：
 > > $\|x\|_1 = \sum_i |x_i| \le \sum_i |y_i| = \|y\|_1$
 
-> [!abstract] 命题（$\ell^\infty$ 范数的单调性）
+> [!proposition] $\ell^\infty$ 范数的单调性
 > 若 $|x|\le |y|$，则 $\|x\|_\infty\le\|y\|_\infty$。
 >
 > > [!note]- 证明
 > > **$\ell^\infty$ 范数**：
 > > $\|x\|_\infty = \max_i |x_i| \le \max_i |y_i| = \|y\|_\infty$
 
-> [!abstract] 命题（$\ell^p$ 范数的单调性）
+> [!proposition] $\ell^p$ 范数的单调性
 > 若 $p\ge 1$ 且 $|x|\le |y|$，则 $\|x\|_p\le\|y\|_p$。
 >
 > > [!note]- 证明

@@ -32,7 +32,7 @@ $$
 
 ## 2. Young 不等式
 
-> [!abstract] 引理（Young 不等式）
+> [!lemma] Young 不等式
 > 设 $x,y\ge 0$，$p,q>1$ 为共轭指数。则
 >
 > $$
@@ -89,7 +89,7 @@ $$
 
 ## 3. 有限和
 
-> [!abstract] 定理（有限和形式的 Hölder 不等式）
+> [!theorem] 有限和形式的 Hölder 不等式
 > 设 $a_1,\ldots,a_n$ 与 $b_1,\ldots,b_n$ 为实数或复数，$p,q>1$ 为共轭指数。则
 >
 > $$
@@ -163,7 +163,7 @@ $$
 
 ## 4. 积分形式
 
-> [!abstract] 定理（积分形式的 Hölder 不等式）
+> [!theorem] 积分形式的 Hölder 不等式
 > 设 $(X,\Sigma,\mu)$ 为测度空间，$f,g$ 可测，$p,q>1$ 为共轭指数，且
 >
 > $$

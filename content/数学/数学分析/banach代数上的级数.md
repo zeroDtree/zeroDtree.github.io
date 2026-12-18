@@ -34,7 +34,7 @@ $$
 
 ## 乘法连续性
 
-> [!abstract] 命题（赋范代数中乘法的连续性）
+> [!proposition] 赋范代数中乘法的连续性
 > 在赋范代数中，乘法关于范数极限连续。若 $a_n\to a$，$b_n\to b$，则
 >
 > $$
@@ -69,7 +69,7 @@ $$
 
 由乘法结合律可知，$a^n$ 良定义。
 
-> [!abstract] 引理（含幺 Banach 代数中幂的范数估计）
+> [!lemma] 含幺 Banach 代数中幂的范数估计
 > 在含幺 Banach 代数中通常约定 $\|1\|=1$。在此约定下，由次可乘性可得：
 >
 > $$
@@ -93,7 +93,7 @@ $$
 
 为 $A$ 中由 $a$ 代入的**幂级数**。
 
-> [!abstract] 命题（Banach 代数幂级数的绝对收敛判别）
+> [!proposition] Banach 代数幂级数的绝对收敛判别
 > 若标量非负级数
 >
 > $$
@@ -121,7 +121,7 @@ $$
 
 ## Neumann 级数
 
-> [!abstract] 定理（Neumann 级数）
+> [!theorem] Neumann 级数
 > 设 $A$ 是含幺 Banach 代数，且 $\|1\|=1$。若 $a\in A$ 且 $\|a\|<1$，则级数
 >
 > $$
@@ -209,7 +209,7 @@ $$
 
 ## Euler 公式
 
-> [!abstract] 命题（Banach 代数中的 Euler 公式）
+> [!proposition] Banach 代数中的 Euler 公式
 > 设 $A$ 是复含幺 Banach 代数，且 $\|1\|=1$。对任意 $t\in\mathbb{R}$，有
 >
 > $$

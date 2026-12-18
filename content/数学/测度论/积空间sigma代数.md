@@ -14,7 +14,7 @@ tags:
 
 ## 性质
 
-> [!abstract] 定理（积 $\sigma$-代数的泛性质）
+> [!theorem] 积 $\sigma$-代数的泛性质
 > 设 $(\Omega, \mathcal{F})$ 为可测空间，$Y: \Omega \to \prod_{t \in T} E_t$ 为一个映射。
 > 则 $Y$ 是 $\mathcal{F} \big/ \big(\bigotimes_{t \in T} \mathcal{E}_t \big)$-可测的，当且仅当对所有的 $t \in T$，复合映射 $\pi_t \circ Y: \Omega \to E_t$ 都是 $\mathcal{F}/ \mathcal{E}_t$-可测的。
 >

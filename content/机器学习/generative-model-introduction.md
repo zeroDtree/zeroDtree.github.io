@@ -95,7 +95,7 @@ $$
 
 **定义（Vitali 集）：** 由选择公理，从每个等价类中恰好选出一个代表元，这些代表元构成的集合 $V \subseteq [0, 1]$ 与每个等价类恰好交于一点，称 $V$ 为 **Vitali 集**。
 
-> [!abstract] 定理（Vitali 集不可测）
+> [!theorem] Vitali 集不可测
 > Vitali 集 $V$ 不是 Lebesgue 可测集。
 >
 > > [!note]- 证明
@@ -125,7 +125,7 @@ $$
 
 **定义（轨道与横截面）：** 设群 $G$ 作用于集合 $X$。点 $x \in X$ 的**轨道**定义为 $G \cdot x := \{g \cdot x \mid g \in G\}$。全体轨道构成 $X$ 的一个划分，商集记为 $X / G$。若子集 $V \subseteq X$ 与每条轨道恰好交于一点（等价地，商映射 $X \to X / G$ 限制在 $V$ 上是双射），则称 $V$ 为该作用的**横截面**（transversal）。Vitali 集即有理平移作用下的横截面。
 
-> [!abstract] 定理（群作用下的不可测横截面）
+> [!theorem] 群作用下的不可测横截面
 > 设 $(X, \mathcal{M}, \mu)$ 为测度空间，可数无限群 $G$ 自由地作用于 $X$。假设对每个 $g \in G$：
 >
 > 1. 映射 $x \mapsto g \cdot x$ 保持可测性，即 $E \in \mathcal{M} \implies gE \in \mathcal{M}$；
@@ -238,7 +238,7 @@ u \in (0, 1).
 \tag{6}
 $$
 
-> [!abstract] 命题（广义逆函数的单调保序性质）
+> [!proposition] 广义逆函数的单调保序性质
 > 对任意累积分布函数 $F$、任意 $u \in (0, 1)$ 与 $x \in \mathbb{R}$，有
 >
 > $$
@@ -256,7 +256,7 @@ $$
 > >   令 $n \to \infty$，由 $F$ 的**右连续性**及极限保序性，即得 $u \le F(x)$。
 > > - **必要性（$\Longleftarrow$）：** 设 $u \le F(x)$。由 $A_u$ 的定义可知 $x \in A_u$。既然 $x$ 属于集合 $A_u$，它必然大于或等于该集合的下确界，即 $\inf A_u = F^{-1}(u) \le x$。$\square$
 
-> [!abstract] 定理（逆变换采样）
+> [!theorem] 逆变换采样
 > 设 $U \sim \mathrm{Uniform}(0, 1)$，令随机变量 $X = F^{-1}(U)$，则 $X$ 的累积分布函数恰好为 $F$。
 >
 > > [!note]- 证明
@@ -272,7 +272,7 @@ $$
 
 逆变换采样在一维情形需要已知 $F^{-1}$。对于标准正态分布，虽然一维高斯 CDF 没有初等函数闭式逆，但可以通过二维极坐标变换实现精确采样。
 
-> [!abstract] 定理（Box-Muller 变换）
+> [!theorem] Box-Muller 变换
 > 设 $U_1, U_2 \sim \mathrm{Uniform}(0, 1)$ 独立同分布，定义
 >
 > $$
@@ -488,7 +488,7 @@ $$
 \tag{17}
 $$
 
-> [!abstract] 定理（$f$-散度的非负性）
+> [!theorem] $f$-散度的非负性
 > 若 $f(u)$ 是凸函数且 $f(1) = 0$，则对任意两个概率分布 $p$ 和 $q$，都有
 >
 > $$

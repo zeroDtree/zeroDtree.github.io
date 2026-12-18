@@ -55,7 +55,7 @@ $$(x + y)^n = \sum_{k=0}^n \binom{n}{k} x^k y^{n-k}$$
 
 ---
 
-> [!abstract] 引理（Bernstein 基多项式归一性）
+> [!lemma] Bernstein 基多项式归一性
 > 对任意 $x \in [0, 1]$ 与 $n \ge 1$，有
 >
 > $$
@@ -67,7 +67,7 @@ $$(x + y)^n = \sum_{k=0}^n \binom{n}{k} x^k y^{n-k}$$
 > >
 > > $$\sum_{k=0}^n p_{n,k}(x) = \sum_{k=0}^n \binom{n}{k} x^k (1-x)^{n-k} = (x + (1-x))^n = 1^n = 1$$
 
-> [!abstract] 引理（Bernstein 基多项式一阶矩恒等式）
+> [!lemma] Bernstein 基多项式一阶矩恒等式
 > 对任意 $x \in [0, 1]$ 与 $n \ge 1$，有
 >
 > $$
@@ -93,7 +93,7 @@ $$(x + y)^n = \sum_{k=0}^n \binom{n}{k} x^k y^{n-k}$$
 > >
 > > $$\sum_{k=0}^n \frac{k}{n} p_{n,k}(x) = \frac{1}{n} (nx) = x$$
 
-> [!abstract] 引理（Bernstein 基多项式二阶中心矩恒等式）
+> [!lemma] Bernstein 基多项式二阶中心矩恒等式
 > 对任意 $x \in [0, 1]$ 与 $n \ge 1$，有
 >
 > $$
@@ -128,7 +128,7 @@ $$(x + y)^n = \sum_{k=0}^n \binom{n}{k} x^k y^{n-k}$$
 > >
 > > Q.E.D.
 
-> [!abstract] 定理（Weierstrass 逼近定理）
+> [!theorem] Weierstrass 逼近定理
 > 设 $f \in \mathscr{C}([0, 1], \mathbb{R})$，则对于任意 $\epsilon > 0$，存在多项式 $P(x)$ 使得：
 >
 > $$
@@ -194,7 +194,7 @@ $$(x + y)^n = \sum_{k=0}^n \binom{n}{k} x^k y^{n-k}$$
 
 ## 实值 Stone–Weierstrass 定理
 
-> [!abstract] 定理（实值 Stone–Weierstrass 定理）
+> [!theorem] 实值 Stone–Weierstrass 定理
 > 设 $K$ 是紧致 Hausdorff 空间，$\mathcal{A}_{\mathbb{R}} \subseteq \mathscr{C}(K, \mathbb{R})$ 是包含常数函数且分离点的实函数代数。则 $\mathcal{A}_{\mathbb{R}}$ 在 $\mathscr{C}(K, \mathbb{R})$ 中一致稠密，即 $\overline{\mathcal{A}_{\mathbb{R}}} = \mathscr{C}(K, \mathbb{R})$。
 >
 > > [!note]- 证明
@@ -242,7 +242,7 @@ $$(x + y)^n = \sum_{k=0}^n \binom{n}{k} x^k y^{n-k}$$
 
 ## 复值 Stone–Weierstrass 定理
 
-> [!abstract] 定理（复值 Stone–Weierstrass 定理）
+> [!theorem] 复值 Stone–Weierstrass 定理
 > 设 $K$ 是一个紧致 Hausdorff 空间，且 $\mathcal{A} \subseteq \mathscr{C}(K, \mathbb{C})$ 是一个代数。
 > 如果 $\mathcal{A}$ 满足以下条件：
 >

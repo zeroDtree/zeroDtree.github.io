@@ -44,7 +44,7 @@ F &\approx diag(A_1\otimes G_1, A_2 \otimes G_2, \ldots, A_n \otimes G_n) \tag{�
 \end{align*}
 $$
 
-> [!abstract] 命题（K-FAC 块对角近似下的逆矩阵向量积）
+> [!proposition] K-FAC 块对角近似下的逆矩阵向量积
 > 记第 $i$ 层的 Fisher 对角块近似为 $F_i := A_i \otimes G_i$，其中 $A_i = E[a_i a_i^T]$，$G_i = E[g_i g_i^T]$。对向量 $v_i = vec(V_i)$，有
 >
 > $$

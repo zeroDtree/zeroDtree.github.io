@@ -48,7 +48,7 @@ p(\mathbf{x}_t\mid\mathbf{x}_0)
 \tag{4}
 $$
 
-> [!abstract] 命题（后验均值公式）
+> [!proposition] 后验均值公式
 > 把线性高斯转移密度 (4) 写成指数族形式后应用 Tweedie 公式 (2)，即可得到后验均值的显式表达：
 >
 > $$

@@ -20,7 +20,7 @@ $$
 
 ### Equivalent definition
 
-> [!abstract] 命题（函数极限的序列等价刻画）
+> [!proposition] 函数极限的序列等价刻画
 > The following statements are equivalent:
 >
 > 1. $f$ converges to $L$ at $x_0$ in $E$.
@@ -63,7 +63,7 @@ $\mathbf{x} = (x_1, x_2, \cdots, x_n)^T \in \mathbb{R}^n$
 
 $\mathbf{x}^n \to \mathbf{y}$ means that $\forall \epsilon > 0, \exists N \in \mathbb{Z}_{\geq 0}$, s.t. $\forall n \geq N, d(\mathbf{x}^n, \mathbf{y}) < \epsilon$
 
-> [!abstract] 命题（向量序列收敛与按坐标收敛的等价性）
+> [!proposition] 向量序列收敛与按坐标收敛的等价性
 > The following statements are equivalent:
 >
 > 1. $\mathbf{x^n} \to \mathbf{y}$

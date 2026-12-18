@@ -33,7 +33,7 @@ $$
 \lim_{x \to x_0, x \in X \setminus \{x_0\}} \frac{d(f(x), f(x_0) + L(x - x_0))}{d(x, x_0)} = 0
 $$
 
-> [!abstract] 命题（导数的唯一性）
+> [!proposition] 导数的唯一性
 > Let $E$ be a subset of $\mathbb{C}^n$, $f: E \rightarrow \mathbb{C}^m$ be a function, $x_0 \in E$ be an interior point of $E$, and let $L_1: \mathbb{C}^n \rightarrow \mathbb{C}^m$ and $L_2: \mathbb{C}^n \rightarrow \mathbb{C}^m$ be linear transformations. Suppose that $f$ is differentiable at $x_0$ with derivative $L_1$, and also differentiable at $x_0$ with derivative $L_2$. Then $L_1 = L_2$.
 >
 > > [!note]- 证明

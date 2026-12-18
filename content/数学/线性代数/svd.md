@@ -124,7 +124,7 @@ $$
 
 ### 2.1. $A^HA$ 与 $AA^H$ 半正定
 
-> [!abstract] 引理（Gram 矩阵的 Hermitian 半正定性）
+> [!lemma] Gram 矩阵的 Hermitian 半正定性
 > $A^HA\in\mathbb C^{n\times n}$ 与 $AA^H\in\mathbb C^{m\times m}$ 都是 Hermitian 半正定矩阵。
 >
 > > [!note]- 证明
@@ -150,7 +150,7 @@ $$
 
 ### 2.2. 核空间
 
-> [!abstract] 引理（Gram 矩阵的核空间）
+> [!lemma] Gram 矩阵的核空间
 > 有
 >
 > $$
@@ -177,7 +177,7 @@ $$
 =r.
 $$
 
-> [!abstract] 引理（像空间的正交补与伴随核空间）
+> [!lemma] 像空间的正交补与伴随核空间
 > 此外，
 >
 > $$
@@ -191,7 +191,7 @@ $$
 
 ### 2.3. 非零特征值
 
-> [!abstract] 引理（$A^HA$ 与 $AA^H$ 的非零特征值及重数相同）
+> [!lemma] $A^HA$ 与 $AA^H$ 的非零特征值及重数相同
 > $A^HA$ 与 $AA^H$ 具有相同的非零特征值，并且重数相同。
 >
 > > [!note]- 证明
@@ -241,7 +241,7 @@ $$
 
 ## 3. SVD 的存在性证明
 
-> [!abstract] 定理（奇异值分解的存在性）
+> [!theorem] 奇异值分解的存在性
 > 对任意矩阵 $A\in\mathbb C^{m\times n}$，存在酉矩阵 $U\in\mathbb C^{m\times m}$、$V\in\mathbb C^{n\times n}$ 及非负矩形对角矩阵 $\Sigma\in\mathbb R^{m\times n}$，使得
 >
 > $$
@@ -453,7 +453,7 @@ $$
 
 ### 6.1. 谱范数
 
-> [!abstract] 命题（谱范数与最大奇异值）
+> [!proposition] 谱范数与最大奇异值
 > $$
 > \boxed{\|A\|_2=\sigma_1}
 > $$
@@ -478,7 +478,7 @@ $$
 
 ### 6.2. Frobenius 范数
 
-> [!abstract] 命题（Frobenius 范数与奇异值平方和）
+> [!proposition] Frobenius 范数与奇异值平方和
 > $$
 > \boxed{\|A\|_F=\left(\sum_{i=1}^r\sigma_i^2\right)^{1/2}.}
 > $$
@@ -495,7 +495,7 @@ $$
 
 ### 6.3. 酉不变性
 
-> [!abstract] 命题（谱范数与 Frobenius 范数的酉不变性）
+> [!proposition] 谱范数与 Frobenius 范数的酉不变性
 > 若 $Q\in\mathbb C^{m\times m}$、$W\in\mathbb C^{n\times n}$ 都是酉矩阵，则
 >
 > $$

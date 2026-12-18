@@ -43,14 +43,14 @@ $$
 
 是有限个半空间与超平面的交，称为多面体（polyhedron）；$P$ 有界时称为多胞体（polytope）。顶点（extreme point）是 $P$ 中不能写成两个不同点的严格凸组合的点：不存在 $y,z\in P$、$y\neq z$ 与 $\lambda\in(0,1)$ 使 $x=\lambda y+(1-\lambda)z$。
 
-> [!abstract] 引理（标准形多面体不含直线）
+> [!lemma] 标准形多面体不含直线
 >
 > $P=\{x\in\mathbb R^n:Ax=b,\ x\ge0\}$ 不含直线。
 >
 > > [!note]- 证明
 > > 设存在 $x\in P$、$d\neq0$，使得 $x+td\in P$ 对所有 $t\in\mathbb R$ 成立。由 $A(x+td)=b$ 得 $Ad=0$。取任一 $d_j\neq0$；当 $t$ 与 $d_j$ 异号且 $|t|$ 充分大时 $x_j+td_j<0$，与 $x+td\ge0$ 矛盾。故不存在这样的 $d$。
 
-> [!abstract] 引理（标准形的顶点刻画）
+> [!lemma] 标准形的顶点刻画
 >
 > 设 $x\in P=\{x\in\mathbb R^n:Ax=b,\ x\ge0\}$，$S(x)=\{j:x_j>0\}$。则 $x$ 是 $P$ 的顶点，当且仅当列集 $\{A_j:j\in S(x)\}$ 线性无关。
 >
@@ -82,7 +82,7 @@ $$
 > >
 > > 因为 $d\neq0$ 且 $d$ 在 $S(x)$ 之外全为 $0$，所以 $\{d_j:j\in S(x)\}$ 不全为零，$\{A_j:j\in S(x)\}$ 线性相关。
 
-> [!abstract] 命题（支撑缩减与顶点最优）
+> [!proposition] 支撑缩减与顶点最优
 >
 > 设 $P=\{x\in\mathbb R^n:Ax=b,\ x\ge0\}$。若 $c^\top x$ 在 $P$ 上的最小值被取到，则存在顶点也取到它；特别地，$P$ 非空时至少有一个顶点。
 >

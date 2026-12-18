@@ -58,7 +58,7 @@ $F_i:=F\left(\underbrace{+\infty,+\infty,..., +\infty }_{i-1},  x_i, \underbrace
 
 ## 性质
 
-> [!abstract] 命题（$\mu_F$ 在半环上的有限可加性）
+> [!proposition] $\mu_F$ 在半环上的有限可加性
 > $\mu_{F}$是$\mathcal{E}$上的一个有限可加测度。
 >
 > > [!note]- 证明
@@ -129,7 +129,7 @@ $F_i:=F\left(\underbrace{+\infty,+\infty,..., +\infty }_{i-1},  x_i, \underbrace
 3. $\mu_{F}$在$\mathcal{E}$上的测度
 4. $\mu_{F}$可以唯一地扩张成$\mathcal{B}(\mathbb{R}^d)$上的$\sigma$-有限测度。称$\mu_{F}$为$F$诱导的Lebesgue-Stieltjes测度。
 
-> [!abstract] 定理（Lebesgue-Stieltjes 测度的表示）
+> [!theorem] Lebesgue-Stieltjes 测度的表示
 > 设$\mu$为$\mathcal{B}(\mathbb{R}^d)$上的一个L-S 测度，则存在$\mathbb{R}^d$上的L-S函数$F$(但不唯一)，使得由$F$诱导的测度恰好为$\mu$,i.e. $\mu_{F}=\mu$.
 >
 > > [!note]- 证明

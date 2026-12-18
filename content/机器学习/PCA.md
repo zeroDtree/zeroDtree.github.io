@@ -47,7 +47,7 @@ $$
 \lambda_1 \ge \lambda_2 \ge \cdots \ge \lambda_p \ge 0.
 $$
 
-> [!abstract] 命题（一维投影的样本均值与方差）
+> [!proposition] 一维投影的样本均值与方差
 > 对任意单位向量 $\mathbf{w} \in \mathbb{R}^p$（$\|\mathbf{w}\|_2 = 1$），各样本在 $\mathbf{w}$ 方向上的投影 $X\mathbf{w} \in \mathbb{R}^n$ 的样本均值为 $\bar{\mathbf{x}}^T \mathbf{w}$，样本方差为
 >
 > $$
@@ -77,7 +77,7 @@ $$
 
 ## 主成分方向
 
-> [!abstract] 命题（第一主成分）
+> [!proposition] 第一主成分
 > 一维投影方差的最大值为
 >
 > $$
@@ -106,7 +106,7 @@ $$
 > >
 > > 上述不等式取等号当且仅当对所有满足 $\lambda_i < \lambda_1$ 的下标 $i$ 都有 $z_i = 0$，这等价于 $\mathbf{w}$ 属于 $\lambda_1$ 的特征子空间。特别地，当 $\lambda_1 > \lambda_2$ 时，有 $z_2 = \cdots = z_p = 0$，故 $\mathbf{w} = \pm \mathbf{q}_1$。$\square$
 
-> [!abstract] 命题（第 $j$ 主成分）
+> [!proposition] 第 $j$ 主成分
 > 对 $1 \le j \le p$，记前 $j-1$ 个主成分方向为 $\mathbf{w}_1 = \mathbf{q}_1, \ldots, \mathbf{w}_{j-1} = \mathbf{q}_{j-1}$。则在与 $\mathbf{w}_1, \ldots, \mathbf{w}_{j-1}$ 均正交的单位向量中，投影方差的最大值为
 >
 > $$
@@ -135,7 +135,7 @@ $$
 
 ## $k$ 维子空间投影
 
-> [!abstract] 引理（列正交矩阵的行范数性质）
+> [!lemma] 列正交矩阵的行范数性质
 > 设 $Z \in \mathbb{R}^{p \times k}$ 满足列正交约束 $Z^T Z = I_k$，记其第 $i$ 行的模长平方为
 >
 > $$
@@ -158,7 +158,7 @@ $$
 > > \sum_{i=1}^p c_i = \sum_{i=1}^p \sum_{j=1}^k Z_{ij}^2 = \operatorname{tr}(Z^T Z) = \operatorname{tr}(I_k) = k. \quad \square
 > > $$
 
-> [!abstract] 定理（$k$ 维主子空间投影）
+> [!theorem] $k$ 维主子空间投影
 > 对满足列正交约束 $W^T W = I_k$ 的投影矩阵 $W = [\mathbf{w}_1, \ldots, \mathbf{w}_k] \in \mathbb{R}^{p \times k}$，投影后的总方差最大值为
 >
 > $$

@@ -36,20 +36,22 @@ graph TD
 37["机器学习/拉格朗日乘子法"] --> 18["机器学习/广义特征值"]
 38["机器学习/矩阵微分演算"] --> 18["机器学习/广义特征值"]
 39["机器学习/矩阵分解/Cholesky分解"] --> 18["机器学习/广义特征值"]
+41["数学/数学分析/平方可积"] --> 40["机器学习/伊藤积分"]
+20["机器学习/高斯分布"] --> 40["机器学习/伊藤积分"]
 11["机器学习/概率演化方程"] --> 30["机器学习/时间反演与概率流"]
 0["机器学习/generative-model-introduction"] --> 13["机器学习/normalizing-flow"]
 17["机器学习/广义Rayleigh商"] --> 25["机器学习/SFA"]
-40["数学/数学分析/平方可积"] --> 25["机器学习/SFA"]
-29["机器学习/大模型轻量化"] --> 41["机器学习/quantization"]
-23["机器学习/flow-matching"] --> 42["机器学习/diffusion-FM"]
-15["机器学习/score-based-diffusion"] --> 42["机器学习/diffusion-FM"]
-16["机器学习/posterior_mean"] --> 42["机器学习/diffusion-FM"]
+41["数学/数学分析/平方可积"] --> 25["机器学习/SFA"]
+29["机器学习/大模型轻量化"] --> 42["机器学习/quantization"]
+23["机器学习/flow-matching"] --> 43["机器学习/diffusion-FM"]
+15["机器学习/score-based-diffusion"] --> 43["机器学习/diffusion-FM"]
+16["机器学习/posterior_mean"] --> 43["机器学习/diffusion-FM"]
 classDef leaf fill:#fde68a,stroke:#b45309
-class 2,5,7,19,21,22,24,26,28,32,34,35,41,42 leaf
+class 2,5,7,19,21,22,24,26,28,32,34,35,40,42,43 leaf
 classDef root fill:#bfdbfe,stroke:#1d4ed8
 class 1,4,10,11,20,27,31,36,37,38,39 root
 classDef foundationRoot fill:#bbf7d0,stroke:#15803d
-class 8,40 foundationRoot
+class 8,41 foundationRoot
 click 0 "/机器学习/generative-model-introduction" "机器学习/generative-model-introduction"
 click 1 "/机器学习/机器学习的分类" "机器学习/机器学习的分类"
 click 2 "/机器学习/vq-vae" "机器学习/VQ-VAE"
@@ -90,7 +92,8 @@ click 36 "/机器学习/chebyshev-inequality" "机器学习/chebyshev-inequality
 click 37 "/机器学习/拉格朗日乘子法" "机器学习/拉格朗日乘子法"
 click 38 "/机器学习/矩阵微分演算" "机器学习/矩阵微分演算"
 click 39 "/机器学习/矩阵分解/cholesky分解" "机器学习/矩阵分解/Cholesky分解"
-click 40 "/数学/数学分析/平方可积" "数学/数学分析/平方可积"
-click 41 "/机器学习/quantization" "机器学习/quantization"
-click 42 "/机器学习/diffusion-fm" "机器学习/diffusion-FM"
+click 40 "/机器学习/伊藤积分" "机器学习/伊藤积分"
+click 41 "/数学/数学分析/平方可积" "数学/数学分析/平方可积"
+click 42 "/机器学习/quantization" "机器学习/quantization"
+click 43 "/机器学习/diffusion-fm" "机器学习/diffusion-FM"
 ```

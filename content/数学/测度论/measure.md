@@ -205,7 +205,7 @@ $$
 事实上，若其中某个 $A_n$ 无限，则等式两端均为 $+\infty$；否则这就是
 有限个两两不交的有限集的基数公式。
 
-> [!abstract] 命题（计数测度）
+> [!proposition] 计数测度
 > $\#$ 是 $(\Omega,\mathcal{P}(\Omega))$ 上的测度。
 >
 > > [!note]- 证明
@@ -244,7 +244,7 @@ $$
 - $\#(\{\omega\})=1$，$\omega\in\Omega$；
 - $\#$ 是有限测度当且仅当 $\Omega$ 有限；
 
-> [!abstract] 命题（计数测度 $\sigma$-有限的充要条件）
+> [!proposition] 计数测度 $\sigma$-有限的充要条件
 > $\#$ 是 $\sigma$-有限测度当且仅当 $\Omega$ 至多可数。
 >
 > > [!note]- 证明
@@ -377,7 +377,7 @@ $$
 \delta_{\omega_0}(A)=\#(A\cap\{\omega_0\}).
 $$
 
-> [!abstract] 命题（Dirac 测度的凸组合为离散概率测度）
+> [!proposition] Dirac 测度的凸组合为离散概率测度
 > 更一般地，若 $\{\omega_n:n\in I\}$ 至多可数、各点两两不同，且对每个
 > $n\in I$ 都有 $\{\omega_n\}\in\mathcal{F}$，并且
 > $p_n\geqslant0$、$\sum_{n\in I}p_n=1$，则

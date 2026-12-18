@@ -248,7 +248,7 @@ $$
 
 这里 $p_\phi(\mathbf{z})=p(\mathbf{z})$，因为先验抽样不依赖 $\phi$；$q_\theta(\mathbf{x})=p_{\mathrm{data}}(\mathbf{x})$，因为数据抽样不依赖 $\theta$。
 
-> [!abstract] 命题（联合 KL 的边际—后验分解）
+> [!proposition] 联合 KL 的边际—后验分解
 > 联合 KL 拆成边际 KL 与期望后验 KL：
 >
 > $$
@@ -326,7 +326,7 @@ $$
 > >
 > > 两项相加即得 (13)。$\square$
 
-> [!abstract] 命题（ELBO 变分间隙与后验 KL）
+> [!proposition] ELBO 变分间隙与后验 KL
 > 对数似然与 ELBO 的差就是这个后验 KL：
 >
 > $$
@@ -380,7 +380,7 @@ $$
 
 (14) 说明 ELBO 的间隙就是近似后验与真实后验的 KL。$q_\theta(\mathbf{z}\mid\mathbf{x})=p_\phi(\mathbf{z}\mid\mathbf{x})$ 时，下界成为等式。
 
-> [!abstract] 定理（最大化 ELBO 与最小化联合 KL 的等价性）
+> [!theorem] 最大化 ELBO 与最小化联合 KL 的等价性
 > 把 (14) 代回 (13)，再展开边际 KL，可得：
 >
 > $$
@@ -430,7 +430,7 @@ $$
 
 ### 最优解码器是条件均值
 
-> [!abstract] 命题（最优解码均值为条件期望）
+> [!proposition] 最优解码均值为条件期望
 > 高斯解码器以均方误差为重构目标时，对固定的编码器，最优解码均值是近似后验下 $\mathbf{x}$ 的条件期望。同一 $\mathbf{z}$ 对应多个 $\mathbf{x}$ 时，这个平均值会把生成结果模糊化：
 >
 > $$
@@ -569,7 +569,7 @@ $$
 
 ### KL 主导
 
-> [!abstract] 命题（期望 KL 正则项的互信息—聚合后验分解）
+> [!proposition] 期望 KL 正则项的互信息—聚合后验分解
 > $\beta$ 较大时，KL 项主导训练。它在数据上的期望可以拆成互信息与聚合后验 KL：
 >
 > $$
