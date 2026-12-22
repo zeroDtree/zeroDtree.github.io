@@ -17,28 +17,28 @@ tags:
 ## 目录
 
 
-- [工具](工具/index.md)
+- [工具](tools/index.md)
 - 故事
-  - [故事](故事/index.md)
+  - [故事](stories/index.md)
 - 计算机
-  - [计算机](计算机/index.md)
-  - [机器学习](机器学习/index.md)
-- [数学](数学/index.md)：对于下面这些目录里的内容，从任意一个节点出发，沿着“前置”依赖路径可回溯到“朴素集合论”。
-  - [线性代数](数学/线性代数/index.md)
-  - [数学分析](数学/数学分析/index.md)
-  - [抽象代数](数学/抽象代数/index.md)
-  - [数理逻辑](数学/数理逻辑/index.md)
-  - [朴素集合论](数学/朴素集合论/index.md)
-  - [测度论](数学/测度论/index.md)
-  - [点集拓扑](数学/点集拓扑/index.md)
-  - [概率论](数学/概率论/index.md)
-- [杂](杂/index.md)：下面这些目录里的内容，是一些零散的知识，尚未形成清晰的依赖关系。
-  - [复分析](杂/复分析/index.md)
-  - [微分方程](杂/微分方程/index.md)
-  - [概率论](杂/概率论/index.md)
-  - [流形](杂/流形/index.md)
-  - [范畴论](杂/范畴论/index.md)
-  - [随机过程](杂/随机过程/index.md)
+  - [计算机](computer/index.md)
+  - [机器学习](machine-learning/index.md)
+- [数学](math/index.md)：对于下面这些目录里的内容，从任意一个节点出发，沿着“前置”依赖路径可回溯到“朴素集合论”。
+  - [线性代数](math/linear-algebra/index.md)
+  - [数学分析](math/analysis/index.md)
+  - [抽象代数](math/abstract-algebra/index.md)
+  - [数理逻辑](math/mathematical-logic/index.md)
+  - [朴素集合论](math/naive-set-theory/index.md)
+  - [测度论](math/measure-theory/index.md)
+  - [点集拓扑](math/point-set-topology/index.md)
+  - [概率论](math/probability/index.md)
+- [杂](misc/index.md)：下面这些目录里的内容，是一些零散的知识，尚未形成清晰的依赖关系。
+  - [复分析](misc/complex-analysis/index.md)
+  - [微分方程](misc/differential-equations/index.md)
+  - [概率论](misc/probability/index.md)
+  - [流形](misc/manifolds/index.md)
+  - [范畴论](misc/category-theory/index.md)
+  - [随机过程](misc/stochastic-processes/index.md)
 
 
 ---

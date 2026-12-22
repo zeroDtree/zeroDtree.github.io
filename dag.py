@@ -5,11 +5,12 @@ from typing import Optional
 
 
 class DAGMermiad:
-    foundation = "朴素集合论/naive-set-theory-1"
+    foundation = "math/naive-set-theory/naive-set-theory-1"
 
     def __init__(self):
         self.pattern = r"(?m)^- (\[\[[^\]]+\]\])[ \t]*$"
         self.ignore_filepaths = ["content/index.md", "content/dependency_graph.md"]
+        self.note_titles: dict[str, str] = {}
 
     def find_subdirectories(self, base_dir: str) -> list[str]:
         """递归找到 base_dir 下所有包含笔记（非 dependency_graph.md / index.md）的子目录"""
@@ -149,6 +150,32 @@ class DAGMermiad:
         ]
         return "/" + "/".join(segments).rstrip("/")
 
+    def load_note_titles(self, all_notes: set[str]) -> None:
+        """从各笔记 frontmatter 读取 title；缺失时回退到文件名 stem。"""
+        titles: dict[str, str] = {}
+        for note in all_notes:
+            path = Path("content") / f"{note}.md"
+            title = Path(note).name
+            if path.exists():
+                text = path.read_text(encoding="utf-8")
+                if text.startswith("---"):
+                    end = text.find("\n---", 3)
+                    if end != -1:
+                        match = re.search(r"(?m)^title:\s*(.*)$", text[3:end])
+                        if match:
+                            raw = match.group(1).strip()
+                            if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in "\"'":
+                                raw = raw[1:-1]
+                            if raw:
+                                title = raw
+            titles[note] = title
+        self.note_titles = titles
+
+    def _node_label(self, filepath: str) -> str:
+        """节点显示标题；幽灵节点回退为原引用路径。"""
+        label = self.note_titles.get(filepath, filepath)
+        return label.replace("&", "#amp;").replace('"', "#quot;")
+
     def generate_mermaid_graph(
         self,
         dependencies_dict: dict[str, list[tuple[str, str]]],
@@ -191,7 +218,10 @@ class DAGMermiad:
             for reference, link_type in reference_list:
                 if link_type == "include":
                     continue
-                result_str += f'{name_to_id[reference]}["{reference}"] --> {name_to_id[filepath]}["{filepath}"]\n'
+                result_str += (
+                    f'{name_to_id[reference]}["{self._node_label(reference)}"] --> '
+                    f'{name_to_id[filepath]}["{self._node_label(filepath)}"]\n'
+                )
 
         if subdir_prefix is not None:
             trace_source = dependencies_dict if trace_dependencies is None else trace_dependencies
@@ -221,7 +251,7 @@ class DAGMermiad:
 
         for name, node_id in name_to_id.items():
             url = self._note_url(name)
-            result_str += f'click {node_id} "{url}" "{name}"\n'
+            result_str += f'click {node_id} "{url}" "{self._node_label(name)}"\n'
 
         result_str += "```"
         return result_str
@@ -353,13 +383,13 @@ class DAGMermiad:
     ) -> None:
         """引用审计（仅报告，不阻断）：
         - 未解析引用：resolve 后仍不是真实笔记路径的引用（幽灵节点）；
-        - 跨目录引用：杂目录之外的笔记引用杂/ 之下的笔记。"""
+        - 跨目录引用：misc 目录之外的笔记引用 misc/ 之下的笔记。"""
 
         for filepath, dep_list in sorted(unified_dependencies_dict.items()):
             for ref, _link_type in dep_list:
                 if ref not in all_notes:
                     print(f"[未解析引用] {filepath} -> {ref}")
-                if ref.startswith("杂/") and not filepath.startswith("杂/"):
+                if ref.startswith("misc/") and not filepath.startswith("misc/"):
                     print(f"[跨目录引用] {filepath} -> {ref}")
 
     def generate_subdirectory_dependency_graph(
@@ -446,6 +476,7 @@ def main():
     filepath_list = dag_mermiad.find_all_filepaths(dir_path="content")
     all_notes = dag_mermiad.build_note_index(filepath_list)
     dag_mermiad.foundation = dag_mermiad.resolve_note(dag_mermiad.foundation, all_notes)
+    dag_mermiad.load_note_titles(all_notes)
 
     filtered_filepath_list = dag_mermiad.filter_filepaths(filepath_list)
     dependencies_dict = dag_mermiad.find_dependencies(filtered_filepath_list)

@@ -54,8 +54,8 @@ plugins:
     enabled: true
     options:
       checkPaths:
-        - /计算机/
-        - /机器学习/
+        - /computer/
+        - /machine-learning/
       staleThreshold: 45
     order: 15
     layout:
