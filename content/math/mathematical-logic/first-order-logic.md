@@ -47,11 +47,12 @@ tags:
   1. $v(a_i)=\bar a_i$ for each individual constant $a_i$ of $\mathcal{L}$.
   2. $v\bigl(f^n(t_1,\dots,t_n)\bigr)=\bar f^n\!\bigl(v(t_1),\dots,v(t_n)\bigr)$, where $f^n$ is any function letter in $\mathcal{L}$ and $t_1,\dots,t_n$ are any terms of $\mathcal{L}$.
 
-```
-Interpretation只提供变量的变化范围，常量的取值，然后给出函数和关系的具体含义。
-即Interpretation把一个合式公式限制成一阶的，只剩下变量可以在$D_{I}$中变化。
-Valuation只给term赋值。即给变量赋值。
-```
+> [!tip]
+> Interpretation只提供变量的变化范围，常量的取值，然后给出函数和关系的具体含义。
+>
+> 即Interpretation把一个合式公式限制成一阶的，只剩下变量可以在$D_{I}$中变化。
+>
+> Valuation只给term赋值。即给变量赋值。
 
 - Two valuations $v$ and $v'$ are **i-equivalent** (i-等价, 记作$v\overset{i}{\sim} v'$) if $v(x_j) = v'(x_j)$ for every $j\not=i$.
 
