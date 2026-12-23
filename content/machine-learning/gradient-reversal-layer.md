@@ -29,6 +29,12 @@ config:
     curve: stepAfter
 ---
 flowchart LR
+    subgraph bwd["反向"]
+        ldBwd["$$L_d$$"] --> dBwd["$$G_d$$"]
+        dBwd -->|"$$\partial L_d/\partial\theta_d$$"| gdParam["更新 $$\theta_d$$"]
+        dBwd -->|"$$\partial L_d/\partial z_k$$"| grlBwd["GRL $$\times(-\lambda)$$"]
+        grlBwd -->|"$$-\lambda\,\partial L_d/\partial z_k$$"| featBwd["$$F_k$$"]
+    end
     subgraph fwd["前向"]
         subgraph src1["源 $$1$$"]
             x1["$$x_1$$"] --> f1["$$F_1$$"] --> z1["$$z_1$$"]
@@ -44,12 +50,6 @@ flowchart LR
         grl1 --> srcClf["源分类器 $$G_d$$"]
         grlK --> srcClf
         srcClf --> srcLoss["$$L_d$$"]
-    end
-    subgraph bwd["反向"]
-        ldBwd["$$L_d$$"] --> dBwd["$$G_d$$"]
-        dBwd -->|"$$\partial L_d/\partial\theta_d$$"| gdParam["更新 $$\theta_d$$"]
-        dBwd -->|"$$\partial L_d/\partial z_k$$"| grlBwd["GRL $$\times(-\lambda)$$"]
-        grlBwd -->|"$$-\lambda\,\partial L_d/\partial z_k$$"| featBwd["$$F_k$$"]
     end
 ```
 
@@ -161,7 +161,7 @@ config:
   flowchart:
     curve: stepAfter
 ---
-flowchart LR
+flowchart TB
     subgraph bySource["按源聚集"]
         subgraph srcA["源 $$A$$"]
             a1["语义 $$i$$"] --- a2["语义 $$j$$"]
