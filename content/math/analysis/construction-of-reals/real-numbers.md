@@ -179,7 +179,7 @@ $\textbf{Proposition}$. Given any two real numbers $x < y$, we can find a ration
 
 $\textbf{Definition}$. $|x|=x$ if $x \geq 0$, else $|x|=-x$
 
-(抽象代数)有序环上的绝对值有以下性质
+[[math/abstract-algebra/absolute-values-on-ordered-rings|有序环上的绝对值]]有以下性质
 
 1. $|x| \geq 0$
 2. $|-x|=|x|$
@@ -188,7 +188,7 @@ $\textbf{Definition}$. $|x|=x$ if $x \geq 0$, else $|x|=-x$
 5. $|x+y| \leq |x|+|y|$
 6. $|xy|=|x||y|$
 
-用绝对值定义距离$d(x,y)=|x-y|$，则有以下性质
+用绝对值定义距离$d(x,y)=|x-y|$，诱导度量见[[math/abstract-algebra/absolute-values-on-rings-without-zero-divisors|无零因子环上的绝对值]]，则有以下性质
 
 1. $d(x, y) \geq 0$. Also, $d(x, y) = 0$ if and only if $x = y.$
 2. $d(x, y) = d(y, x)$.
