@@ -6,22 +6,10 @@ tags:
 
 ## 前置
 
-- [[math/abstract-algebra/ring-theory-1]]
-
----
+- [[math/abstract-algebra/absolute-values-on-rings-without-zero-divisors]]
 
 ## 正文
 
-设 $F$ 为一个域。若存在映射
+域是无零因子环：若 $ab=0$ 且 $a\neq 0$，则 $b=a^{-1}(ab)=0$。因此域上的绝对值按[[math/abstract-algebra/absolute-values-on-rings-without-zero-divisors|无零因子环上的绝对值]]定义。
 
-$$
-|\cdot|:F\to [0,+\infty)
-$$
-
-满足对任意 $a,b\in F$：
-
-1. $|a|=0 \iff a=0$；
-2. $|ab|=|a||b|$；
-3. $|a+b|\le |a|+|b|$；
-
-则称 $|\cdot|$ 为 $F$ 上的一个**绝对值**，称 $(F,|\cdot|)$ 为一个**带绝对值的域**。
+设 $F$ 为一个域。若 $|\cdot|$ 是 $F$ 上的绝对值，则称 $(F,|\cdot|)$ 为一个**带绝对值的域**。

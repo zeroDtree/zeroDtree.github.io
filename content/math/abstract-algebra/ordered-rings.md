@@ -21,12 +21,6 @@ tags:
 
 一个有序环上可以定义$a<b := b-a\in P$
 
-有序环上可定义绝对值
-
-$|x|=\begin{cases}x, & x \geq 0 \\ -x, & x < 0\end{cases}$
-
-定义距离$d(x,y)=|x-y|$
-
 #### 偏序性质
 
 1. $a<b,a=b,a>b$有且只有一个成立
@@ -41,18 +35,6 @@ $|x|=\begin{cases}x, & x \geq 0 \\ -x, & x < 0\end{cases}$
 10. 如果 $R$ 是域，那么$0<a<1\rightarrow 1<1/a$
 11. 如果 $R$ 是域，那么$-1<a<0\rightarrow 1/a<-1$
 12. 如果 $R$ 是域，那么$0<a< b\rightarrow a^{-1} > b^{-1}>0$
-
-#### 绝对值与距离的性质
-
-1. $|x| \geq 0$
-2. $|-x|=|x|$
-3. $|x|=0 \iff x=0$
-4. $x<|x|$
-5. $|x+y| \leq |x|+|y|$
-6. $|xy|=|x||y|$
-7. $d(x, y) \geq 0$. Also, $d(x, y) = 0$ if and only if $x = y.$
-8. $d(x, y) = d(y, x)$.
-9. $d(x, z) ≤ d(x, y) + d(y, z)$.
 
 #### 性质
 

@@ -8,7 +8,7 @@ tags:
 
 - [[math/analysis/derivatives]]
 
-三大中值定理指 Rolle 定理、Lagrange 中值定理、Cauchy 中值定理。它们是一元微分学中的定理。下面先把 [[math/analysis/derivatives]] 的可微定义限制到一元，再沿这条链证明：一元可微、Fermat 定理、Rolle 定理、Lagrange 中值定理、Cauchy 中值定理。可微蕴含连续见 [[math/analysis/derivatives]]。闭区间上的最值见 [[math/point-set-topology/metric-spaces]]。开区间内的可微性给出内部连续性，端点处的连续性仍需单独假设。
+三大中值定理指 Rolle 定理、Lagrange 中值定理、Cauchy 中值定理。它们是一元微分学中的定理。下面先把 [[math/analysis/derivatives]] 的可微定义限制到一元，再沿这条链证明：一元可微、Fermat 定理、Rolle 定理、Lagrange 中值定理、Cauchy 中值定理。可微蕴含连续见 [[math/analysis/frechet-derivative]]。闭区间上的最值见 [[math/point-set-topology/metric-spaces]]。开区间内的可微性给出内部连续性，端点处的连续性仍需单独假设。
 
 ## 一元可微
 

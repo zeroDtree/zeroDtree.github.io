@@ -119,12 +119,3 @@ tags:
 > > Q.E.D.
 
 在内积空间上，内积$\xrightarrow{induce}$范数$\xrightarrow{induce}$度量
-
-
-## 6. Hilbert 空间
-
-完备内积空间为 Hilbert 空间。
-
-#### 6.1. Hilbert 空间的性质
-
-1. Hilbert 的投影存在。

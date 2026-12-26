@@ -12,7 +12,7 @@ tags:
 - [[math/analysis/mean-value-theorem]]
 - [[math/analysis/exponential-on-banach-algebras]]
 
-一元导数作为数，以及它与线性映射 $L(h)=f'(x_0)h$ 的对应，见 [[math/analysis/mean-value-theorem]]。可微蕴含连续、梯度、和积商与链式法则见 [[math/analysis/derivatives]]。以下求导公式都按数 $f'(x_0)$ 书写。
+一元导数作为数，以及它与线性映射 $L(h)=f'(x_0)h$ 的对应，见 [[math/analysis/mean-value-theorem]]。可微蕴含连续见 [[math/analysis/frechet-derivative]]，梯度见 [[math/analysis/gradient-hilbert]]，和积商与链式法则见 [[math/analysis/derivatives]]。以下求导公式都按数 $f'(x_0)$ 书写。
 
 > [!proposition] 可微局部极值点的一阶必要条件
 > 设 $f:X\to\mathbb{R}$，$X\subseteq\mathbb{R}^n$，$x_0$ 是内点，$f$ 在 $x_0$ 可微，并且 $x_0$ 是局部极值点。则线性映射 $f'(x_0)=0$；实值函数因此还有 $\nabla f(x_0)=0$。
@@ -26,13 +26,13 @@ tags:
 > > 故 $\dfrac{d(\gamma(t),\gamma(t_0)+L(t-t_0))}{d(t,t_0)}=0$。
 > >
 > > 链式法则给出 $g'(0)=f'(x_0)(v)$。
-> > $g=f\circ\gamma$，$\gamma(0)=x_0$。 $\gamma'(0)$ 是线性映射 $L:\mathbb{R}\to\mathbb{R}^n$，$L(s)=sv$，故 $\gamma'(0)(s)=sv$。[[math/analysis/derivatives]] 第 3 节性质 3 的链式法则给出
+> > $g=f\circ\gamma$，$\gamma(0)=x_0$。 $\gamma'(0)$ 是线性映射 $L:\mathbb{R}\to\mathbb{R}^n$，$L(s)=sv$，故 $\gamma'(0)(s)=sv$。[[math/analysis/derivatives|链式法则]]给出
 > > $g'(0)=f'(x_0)\circ\gamma'(0)$，故 $g'(0)(s)=f'(x_0)(\gamma'(0)(s))=f'(x_0)(sv)=s\,f'(x_0)(v)$。
 > > 按 [[math/analysis/mean-value-theorem]] 的一元约定，这个线性映射对应的数是 $f'(x_0)(v)$。
 > >
 > > $t=0$ 是 $g$ 的内点，也是局部极值点。由 [[math/analysis/mean-value-theorem|Fermat 定理]]，$g'(0)=0$。$v$ 任意。
 
-[[math/analysis/derivatives]] 第 3 节性质 2 的和、积、商法则写在闭区间上。下面在开集上使用它们时，对所考虑的点取含该点为内点的闭子区间。链式法则在一元情形下就是数的乘法：$(g\circ f)'(x_0)=g'(f(x_0))\,f'(x_0)$。
+[[math/analysis/derivatives|和、积、商法则]]写在闭区间上。下面在开集上使用它们时，对所考虑的点取含该点为内点的闭子区间。链式法则在一元情形下就是数的乘法：$(g\circ f)'(x_0)=g'(f(x_0))\,f'(x_0)$。
 
 ### 1. 常数
 
@@ -117,7 +117,7 @@ tags:
 > >
 > > 令 $h\to 0$，右端趋于 $e^x$。
 > >
-> > $e^x$ 可微，由 [[math/analysis/derivatives]] 的可微蕴含连续，$e^x$ 连续。再由级数，$x\geq 0$ 时 $e^x\geq 1+x\geq 1$。$x<0$ 时 $e^xe^{-x}=e^0=1$，而 $e^0=1$ 是级数的常数项，故 $e^x=1/e^{-x}>0$。若 $h>0$，则 $e^h=1+h+\sum_{n\geq 2}h^n/n!>1$，于是
+> > $e^x$ 可微，由 [[math/analysis/frechet-derivative]] 的可微蕴含连续，$e^x$ 连续。再由级数，$x\geq 0$ 时 $e^x\geq 1+x\geq 1$。$x<0$ 时 $e^xe^{-x}=e^0=1$，而 $e^0=1$ 是级数的常数项，故 $e^x=1/e^{-x}>0$。若 $h>0$，则 $e^h=1+h+\sum_{n\geq 2}h^n/n!>1$，于是
 > >
 > > $$
 > > e^{x+h}-e^x=e^x(e^h-1)>0.
@@ -201,7 +201,7 @@ tags:
 > >
 > > 设 $n\geq 1$，$y=e^{(\ln x)/n}>0$。则 $y^n=e^{\ln x}=x$。[[math/analysis/construction-of-reals/real-numbers]] 说明非负 $n$ 次根唯一，且满足 $z^n=x$、$z\geq 0$ 时 $z=x^{1/n}$。这个根就是有理数幂 $x^{1/n}$，故 $e^{(\ln x)/n}=x^{1/n}$。对任意整数 $p$，$(x^q)^r=x^{qr}$ 给出 $(x^{1/n})^p=x^{p/n}$。因此有理数次幂也等于 $e^{(p/n)\ln x}$。
 > >
-> > 对一般实数 $\alpha$，取有理数列 $q_n\to\alpha$。指数的连续性给出 $x^{q_n}\to x^\alpha$。另一方面 $e^{q_n\ln x}\to e^{\alpha\ln x}$，因为 $e^x$ 可微，由 [[math/analysis/derivatives]] 的可微蕴含连续，$e^x$ 连续。二者的通项相等，故 $x^\alpha=e^{\alpha\ln x}$。
+> > 对一般实数 $\alpha$，取有理数列 $q_n\to\alpha$。指数的连续性给出 $x^{q_n}\to x^\alpha$。另一方面 $e^{q_n\ln x}\to e^{\alpha\ln x}$，因为 $e^x$ 可微，由 [[math/analysis/frechet-derivative]] 的可微蕴含连续，$e^x$ 连续。二者的通项相等，故 $x^\alpha=e^{\alpha\ln x}$。
 > >
 > > 常数的导数为 $0$，积法则给出 $(\alpha\ln x)'=\alpha/x$。链式法则给出
 > >
@@ -252,7 +252,7 @@ $$
 > > +i\frac{\sin(t+h)-\sin t}{h},
 > > $$
 > >
-> > 比较实部与虚部即得 $(\cos t)'=-\sin t$、$(\sin t)'=\cos t$。由 [[math/analysis/derivatives]] 的可微蕴含连续，$\sin$ 与 $\cos$ 连续。
+> > 比较实部与虚部即得 $(\cos t)'=-\sin t$、$(\sin t)'=\cos t$。由 [[math/analysis/frechet-derivative]] 的可微蕴含连续，$\sin$ 与 $\cos$ 连续。
 > >
 > > 把 Euler 公式代入 $e^{i(x+y)}=e^{ix}e^{iy}$，比较实部与虚部得到
 > >
@@ -358,7 +358,7 @@ $$
 > > \cos 2=s_3+R\leq -\frac{19}{45}+\frac{2}{315}=-\frac{131}{315}<0.
 > > $$
 > >
-> > $\cos 0=1$。$\cos$ 可微，由 [[math/analysis/derivatives]] 的可微蕴含连续，$\cos$ 连续。$[0,2]$ 连通，连续像连通，所以 $\cos([0,2])$ 是区间，并且同时含有 $1$ 与负数，因而含有 $0$。于是存在 $t\in(0,2]$ 使 $\cos t=0$。
+> > $\cos 0=1$。$\cos$ 可微，由 [[math/analysis/frechet-derivative]] 的可微蕴含连续，$\cos$ 连续。$[0,2]$ 连通，连续像连通，所以 $\cos([0,2])$ 是区间，并且同时含有 $1$ 与负数，因而含有 $0$。于是存在 $t\in(0,2]$ 使 $\cos t=0$。
 > >
 > > 令 $\alpha=\inf\{t>0:\cos t=0\}$。该集合非空且有下界 $0$，又含有 $(0,2]$ 中的点，故 $\alpha\in[0,2]$。$\cos 0=1$，连续性给出某个 $\eta>0$，使得 $t\in[0,\eta]$ 时 $\cos t>1/2$。这段区间上没有零点，所以 $\alpha\geq\eta>0$。由下确界的定义，存在该集合中的点列趋于 $\alpha$，连续性给出 $\cos\alpha=0$。$\cos$ 在 $[0,\alpha)$ 上没有零点。若某个 $t_0\in(0,\alpha)$ 使 $\cos t_0<0$，则 $\cos([0,t_0])$ 是连通集，因而是区间，并且同时含有 $\cos 0=1$ 与负数，因而含有 $0$，这与 $[0,\alpha)$ 上没有零点矛盾。故 $\cos>0$ 于 $[0,\alpha)$。记 $\pi:=2\alpha$。于是 $\cos$ 在 $(0,\pi/2)$ 上为正，且 $\cos(\pi/2)=0$。
 > >

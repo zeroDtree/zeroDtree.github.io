@@ -5,11 +5,12 @@ tags:
   - 不等式
 ---
 
+> [!warning] AI生成，尚未审查完。
+
 ## 前置
 
 - [[math/analysis/real-powers]]
 - [[math/analysis/standard-derivatives]]
-- [[math/analysis/complex-number]]
 - [[math/measure-theory/l-integral]]
 
 由实数幂的求导得到 Young 不等式，再经归一化得到 Hölder 不等式。有限和与积分用同一论证。
